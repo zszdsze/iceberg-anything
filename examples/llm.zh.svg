@@ -100,136 +100,136 @@ footnote: 每一条的论文和时间都写在解释里：在网页版里点开�
 <text x="48" y="912.8" font-size="15.5" font-weight="700" fill="#F2F8FC">深渊</text>
 <text x="48" y="931.5" font-size="12.5" fill="#A9C5D9">几乎没人知道</text>
 <g class="items">
-<g class="it has-note" data-i="0"><title>ChatGPT: OpenAI 的聊天机器人，2022 年 11 月 30 日上线，让大模型走进大众视野。</title>
+<g class="it has-note" data-i="0"><title>ChatGPT：OpenAI 的聊天机器人，2022 年 11 月 30 日上线，让大模型走进大众视野。</title>
 <text class="lbl" x="316.5" y="256.4" font-size="19" fill="#0B2540" stroke="#E1F4FC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">ChatGPT</text>
 </g>
-<g class="it has-note" data-i="1"><title>提示词: 你输入给模型、告诉它要做什么的文字。</title>
+<g class="it has-note" data-i="1"><title>提示词：你输入给模型、告诉它要做什么的文字。</title>
 <text class="lbl" x="449.8" y="254.7" font-size="19" fill="#0B2540" stroke="#E1F4FC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">提示词</text>
 </g>
-<g class="it has-note" data-i="2"><title>幻觉: 模型一本正经地胡说八道。</title>
+<g class="it has-note" data-i="2"><title>幻觉：模型一本正经地胡说八道。</title>
 <text class="lbl" x="559.2" y="252.5" font-size="19" fill="#0B2540" stroke="#E1F4FC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">幻觉</text>
 </g>
-<g class="it has-note" data-i="3"><title>知识截止日期: 模型只知道训练数据里有的东西，而训练数据截止到某一天。</title>
+<g class="it has-note" data-i="3"><title>知识截止日期：模型只知道训练数据里有的东西，而训练数据截止到某一天。</title>
 <text class="lbl" x="654" y="253.7" font-size="19" fill="#0B2540" stroke="#F3F9FD" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">知识截止日期</text>
 </g>
-<g class="it has-note" data-i="4"><title>上下文窗口: 模型一次能看到多少文字，从几页到几本书不等。</title>
+<g class="it has-note" data-i="4"><title>上下文窗口：模型一次能看到多少文字，从几页到几本书不等。</title>
 <text class="lbl" x="850" y="255.5" font-size="19" fill="#0B2540" stroke="#E1F4FC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">上下文窗口</text>
 </g>
-<g class="it has-note" data-i="5"><title>strawberry 有几个 r？: 模型曾经普遍答“两个”。它看到的是 token 而不是字母，数字母对它来说很难。</title>
+<g class="it has-note" data-i="5"><title>strawberry 有几个 r？模型曾经普遍答“两个”。它看到的是 token 而不是字母，数字母对它来说很难。</title>
 <text class="lbl" x="1000" y="255.3" font-size="19" fill="#0B2540" stroke="#E1F4FC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">strawberry 有几个 r？</text>
 </g>
-<g class="it has-note" data-i="6"><title>系统提示词: 对话开始前设定模型角色、用户看不到的指令。</title>
+<g class="it has-note" data-i="6"><title>系统提示词：对话开始前设定模型角色、用户看不到的指令。</title>
 <text class="lbl" x="296" y="402.8" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">系统提示词</text>
 </g>
-<g class="it has-note" data-i="7"><title>Token: 模型读写文字的基本单位，常常只是半个词。</title>
+<g class="it has-note" data-i="7"><title>Token：模型读写文字的基本单位，常常只是半个词。</title>
 <text class="lbl" x="628.2" y="401.5" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Token</text>
 </g>
-<g class="it has-note" data-i="8"><title>温度: 让输出更随机或更稳定的参数。</title>
+<g class="it has-note" data-i="8"><title>温度：让输出更随机或更稳定的参数。</title>
 <text class="lbl" x="828.2" y="400.3" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">温度</text>
 </g>
-<g class="it has-note" data-i="9"><title>越狱: 想办法让模型绕过自己的规则，比如 2022—2023 年流行的“DAN”（Do Anything Now）角色扮演提示词。</title>
+<g class="it has-note" data-i="9"><title>越狱：想办法让模型绕过自己的规则，比如 2022—2023 年流行的“DAN”（Do Anything Now）角色扮演提示词。</title>
 <text class="lbl" x="1068" y="399.1" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">越狱</text>
 </g>
-<g class="it has-note" data-i="10"><title>RAG: 检索增强生成：先查相关资料，再根据资料回答。</title>
+<g class="it has-note" data-i="10"><title>RAG：检索增强生成：先查相关资料，再根据资料回答。</title>
 <text class="lbl" x="427.3" y="440.2" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">RAG</text>
 </g>
-<g class="it has-note" data-i="11"><title>向量嵌入: 把文字变成向量，意思相近的文字，向量也相近。</title>
+<g class="it has-note" data-i="11"><title>向量嵌入：把文字变成向量，意思相近的文字，向量也相近。</title>
 <text class="lbl" x="602.1" y="444.7" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">向量嵌入</text>
 </g>
-<g class="it has-note" data-i="12"><title>开放权重模型: Llama、Mistral、Qwen、DeepSeek 等模型，权重任何人都能下载运行。</title>
+<g class="it has-note" data-i="12"><title>开放权重模型：Llama、Mistral、Qwen、DeepSeek 等模型，权重任何人都能下载运行。</title>
 <text class="lbl" x="816.7" y="444.4" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">开放权重模型</text>
 </g>
-<g class="it has-note" data-i="13"><title>微调: 用自己的例子在现有模型上继续训练。</title>
+<g class="it has-note" data-i="13"><title>微调：用自己的例子在现有模型上继续训练。</title>
 <text class="lbl" x="1050" y="445.9" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">微调</text>
 </g>
-<g class="it has-note" data-i="14"><title>Transformer: 几乎所有大模型的底层架构，出自《Attention Is All You Need》（Vaswani 等，2017）。</title>
+<g class="it has-note" data-i="14"><title>Transformer：几乎所有大模型的底层架构，出自《Attention Is All You Need》（Vaswani 等，2017）。</title>
 <text class="lbl" x="328" y="534.1" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Transformer</text>
 </g>
-<g class="it has-note" data-i="15"><title>函数调用: 模型不只输出文字，还能请你的代码去调用工具，再读取结果。</title>
+<g class="it has-note" data-i="15"><title>函数调用：模型不只输出文字，还能请你的代码去调用工具，再读取结果。</title>
 <text class="lbl" x="502" y="536.1" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">函数调用</text>
 </g>
-<g class="it has-note" data-i="16"><title>“让我们一步一步思考”: 只加这一句话，GPT-3 解推理题的能力就大幅提升（Kojima 等，2022）。</title>
+<g class="it has-note" data-i="16"><title>“让我们一步一步思考”：只加这一句话，GPT-3 解推理题的能力就大幅提升（Kojima 等，2022）。</title>
 <text class="lbl" x="652.7" y="532.1" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">“让我们一步一步思考”</text>
 </g>
-<g class="it has-note" data-i="17"><title>KV 缓存: 把每个 token 的注意力键和值存在显存里，生成下一个 token 就很便宜。</title>
+<g class="it has-note" data-i="17"><title>KV 缓存：把每个 token 的注意力键和值存在显存里，生成下一个 token 就很便宜。</title>
 <text class="lbl" x="945.8" y="534.9" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">KV 缓存</text>
 </g>
-<g class="it has-note" data-i="18"><title>量化: 用更少的比特（8 位、4 位甚至更少）存权重，让大模型跑在小设备上。</title>
+<g class="it has-note" data-i="18"><title>量化：用更少的比特（8 位、4 位甚至更少）存权重，让大模型跑在小设备上。</title>
 <text class="lbl" x="1089.1" y="536.3" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">量化</text>
 </g>
-<g class="it has-note" data-i="19"><title>LoRA: 每层只训练两个很小的低秩矩阵，而不是全部权重（Hu 等，2021）。</title>
+<g class="it has-note" data-i="19"><title>LoRA：每层只训练两个很小的低秩矩阵，而不是全部权重（Hu 等，2021）。</title>
 <text class="lbl" x="425.1" y="574" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">LoRA</text>
 </g>
-<g class="it has-note" data-i="20"><title>提示注入: 藏在网页、邮件或文件里的指令，模型读到后照做。Simon Willison 在 2022 年 9 月给它起了这个名字。</title>
+<g class="it has-note" data-i="20"><title>提示注入：藏在网页、邮件或文件里的指令，模型读到后照做。Simon Willison 在 2022 年 9 月给它起了这个名字。</title>
 <text class="lbl" x="608.7" y="575" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">提示注入</text>
 </g>
-<g class="it has-note" data-i="21"><title>混合专家: 每个 token 只激活少数几个专家子网络，超大模型每个 token 的成本也不高。</title>
+<g class="it has-note" data-i="21"><title>混合专家：每个 token 只激活少数几个专家子网络，超大模型每个 token 的成本也不高。</title>
 <text class="lbl" x="821.1" y="573.8" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">混合专家</text>
 </g>
-<g class="it has-note" data-i="22"><title>投机解码: 小模型先草拟几个 token，大模型一次性并行检查（Leviathan 等；Chen 等，2023）。</title>
+<g class="it has-note" data-i="22"><title>投机解码：小模型先草拟几个 token，大模型一次性并行检查（Leviathan 等；Chen 等，2023）。</title>
 <text class="lbl" x="1033.6" y="576.1" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">投机解码</text>
 </g>
-<g class="it has-note" data-i="23"><title>RLHF: 基于人类反馈的强化学习：InstructGPT 和 ChatGPT 靠它学会听指令（Ouyang 等，2022）。</title>
+<g class="it has-note" data-i="23"><title>RLHF：基于人类反馈的强化学习：InstructGPT 和 ChatGPT 靠它学会听指令（Ouyang 等，2022）。</title>
 <text class="lbl" x="369.7" y="668.3" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">RLHF</text>
 </g>
-<g class="it has-note" data-i="24"><title>宪法式 AI: 用一份写好的原则清单和 AI 反馈来训练，而不只靠人工标注（Bai 等，Anthropic，2022）。</title>
+<g class="it has-note" data-i="24"><title>宪法式 AI：用一份写好的原则清单和 AI 反馈来训练，而不只靠人工标注（Bai 等，Anthropic，2022）。</title>
 <text class="lbl" x="552.8" y="668.1" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">宪法式 AI</text>
 </g>
-<g class="it has-note" data-i="25"><title>缩放定律: 参数、数据、算力增长时，损失按可预测的规律下降（Kaplan 等，2020）。</title>
+<g class="it has-note" data-i="25"><title>缩放定律：参数、数据、算力增长时，损失按可预测的规律下降（Kaplan 等，2020）。</title>
 <text class="lbl" x="766.5" y="667.8" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">缩放定律</text>
 </g>
-<g class="it has-note" data-i="26"><title>Chinchilla: 算力固定时，每个参数大约配 20 个训练 token；在它之前的大多数模型都训练不足（Hoffmann 等，2022）。</title>
+<g class="it has-note" data-i="26"><title>Chinchilla：算力固定时，每个参数大约配 20 个训练 token；在它之前的大多数模型都训练不足（Hoffmann 等，2022）。</title>
 <text class="lbl" x="975.6" y="668.4" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Chinchilla</text>
 </g>
-<g class="it has-note" data-i="27"><title>字节对编码: 大多数分词器构建词表的方法，最早是 1994 年的一种数据压缩算法（Gage），2016 年被用到语言上（Sennrich 等）。</title>
+<g class="it has-note" data-i="27"><title>字节对编码：大多数分词器构建词表的方法，最早是 1994 年的一种数据压缩算法（Gage），2016 年被用到语言上（Sennrich 等）。</title>
 <text class="lbl" x="408" y="709.9" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">字节对编码</text>
 </g>
-<g class="it has-note" data-i="28"><title>FlashAttention: 把注意力切成小块，在 GPU 的高速片上内存里精确计算，又快又省显存（Dao 等，2022）。</title>
+<g class="it has-note" data-i="28"><title>FlashAttention：把注意力切成小块，在 GPU 的高速片上内存里精确计算，又快又省显存（Dao 等，2022）。</title>
 <text class="lbl" x="623.6" y="711.8" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">FlashAttention</text>
 </g>
-<g class="it has-note" data-i="29"><title>迷失在中间: 长上下文里，模型对开头和结尾的信息用得好，对中间的信息用得差（Liu 等，2023）。</title>
+<g class="it has-note" data-i="29"><title>迷失在中间：长上下文里，模型对开头和结尾的信息用得好，对中间的信息用得差（Liu 等，2023）。</title>
 <text class="lbl" x="875.7" y="707.8" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">迷失在中间</text>
 </g>
-<g class="it has-note" data-i="30"><title>谄媚: 用户表达什么观点，模型就倾向于附和什么观点（Perez 等，2022；Sharma 等，2023）。</title>
+<g class="it has-note" data-i="30"><title>谄媚：用户表达什么观点，模型就倾向于附和什么观点（Perez 等，2022；Sharma 等，2023）。</title>
 <text class="lbl" x="1114" y="710.5" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">谄媚</text>
 </g>
-<g class="it has-note" data-i="31"><title>涌现能力: 某些能力似乎在规模变大时突然出现（Wei 等，2022）；也有研究认为“突然”只是评价指标造成的（Schaeffer 等，2023）。</title>
+<g class="it has-note" data-i="31"><title>涌现能力：某些能力似乎在规模变大时突然出现（Wei 等，2022）；也有研究认为“突然”只是评价指标造成的（Schaeffer 等，2023）。</title>
 <text class="lbl" x="343" y="813.5" font-size="19" fill="#F2F8FC" stroke="#144274" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">涌现能力</text>
 </g>
-<g class="it has-note" data-i="32"><title>反转诅咒: 学过“A 是 B”的模型，常常答不出“B 是 A”（Berglund 等，2023）。</title>
+<g class="it has-note" data-i="32"><title>反转诅咒：学过“A 是 B”的模型，常常答不出“B 是 A”（Berglund 等，2023）。</title>
 <text class="lbl" x="518" y="812.5" font-size="19" fill="#F2F8FC" stroke="#144274" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">反转诅咒</text>
 </g>
-<g class="it has-note" data-i="33"><title>归纳头: 能发现重复模式并把它补全的注意力头，和上下文学习有关（Olsson 等，Anthropic，2022）。</title>
+<g class="it has-note" data-i="33"><title>归纳头：能发现重复模式并把它补全的注意力头，和上下文学习有关（Olsson 等，Anthropic，2022）。</title>
 <text class="lbl" x="655.7" y="815" font-size="19" fill="#F2F8FC" stroke="#144274" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">归纳头</text>
 </g>
-<g class="it has-note" data-i="34"><title>叠加: 网络把特征重叠存放，表示的特征比神经元还多（《Toy Models of Superposition》，Elhage 等，2022）。</title>
+<g class="it has-note" data-i="34"><title>叠加：网络把特征重叠存放，表示的特征比神经元还多（《Toy Models of Superposition》，Elhage 等，2022）。</title>
 <text class="lbl" x="791.7" y="813.4" font-size="19" fill="#F2F8FC" stroke="#144274" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">叠加</text>
 </g>
-<g class="it has-note" data-i="35"><title>模型崩溃: 用前代模型生成的文字训练新模型，原始数据里的少见部分会一代代丢失（Shumailov 等，《自然》，2024）。</title>
+<g class="it has-note" data-i="35"><title>模型崩溃：用前代模型生成的文字训练新模型，原始数据里的少见部分会一代代丢失（Shumailov 等，《自然》，2024）。</title>
 <text class="lbl" x="872" y="815.2" font-size="19" fill="#F2F8FC" stroke="#144274" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">模型崩溃</text>
 </g>
-<g class="it has-note" data-i="36"><title>潜伏特工: 被植入隐藏后门的模型，经过常规安全训练后后门依然存在（Hubinger 等，Anthropic，2024）。</title>
+<g class="it has-note" data-i="36"><title>潜伏特工：被植入隐藏后门的模型，经过常规安全训练后后门依然存在（Hubinger 等，Anthropic，2024）。</title>
 <text class="lbl" x="1063.7" y="814.2" font-size="19" fill="#F2F8FC" stroke="#144274" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">潜伏特工</text>
 </g>
-<g class="it has-note" data-i="37"><title>SolidGoldMagikarp: 一个“故障 token”：GPT-3 没法复述这个词，会答出完全不相干的内容（Rumbelow 和 Watkins，2023）。</title>
+<g class="it has-note" data-i="37"><title>SolidGoldMagikarp：一个“故障 token”：GPT-3 没法复述这个词，会答出完全不相干的内容（Rumbelow 和 Watkins，2023）。</title>
 <text class="lbl" x="268" y="913.4" font-size="19" fill="#F2F8FC" stroke="#0A2445" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">SolidGoldMagikarp</text>
 </g>
-<g class="it has-note" data-i="38"><title>金门大桥 Claude: 2024 年 5 月，Anthropic 调高了 Claude 内部的一个特征，它几乎每个回答都要提到金门大桥。</title>
+<g class="it has-note" data-i="38"><title>金门大桥 Claude：2024 年 5 月，Anthropic 调高了 Claude 内部的一个特征，它几乎每个回答都要提到金门大桥。</title>
 <text class="lbl" x="468" y="916.8" font-size="19" fill="#F2F8FC" stroke="#0A2445" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">金门大桥 Claude</text>
 </g>
-<g class="it has-note" data-i="39"><title>注意力汇聚点: 模型把多余的注意力放在第一个 token 上；留住它，模型就能流式生成远超窗口长度的文字（Xiao 等，2023）。</title>
+<g class="it has-note" data-i="39"><title>注意力汇聚点：模型把多余的注意力放在第一个 token 上；留住它，模型就能流式生成远超窗口长度的文字（Xiao 等，2023）。</title>
 <text class="lbl" x="845" y="916.8" font-size="19" fill="#F2F8FC" stroke="#0A2445" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">注意力汇聚点</text>
 </g>
-<g class="it has-note" data-i="40"><title>顿悟: 小网络早就背下训练集，很久之后才突然学会泛化（Power 等，2022）。</title>
+<g class="it has-note" data-i="40"><title>顿悟：小网络早就背下训练集，很久之后才突然学会泛化（Power 等，2022）。</title>
 <text class="lbl" x="1060.2" y="915.2" font-size="19" fill="#F2F8FC" stroke="#0A2445" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">顿悟</text>
 </g>
-<g class="it has-note" data-i="41"><title>双下降: 模型变大时，测试误差先降、再升、又降，和经典直觉相反（Belkin 等，2019；Nakkiran 等，2019）。</title>
+<g class="it has-note" data-i="41"><title>双下降：模型变大时，测试误差先降、再升、又降，和经典直觉相反（Belkin 等，2019；Nakkiran 等，2019）。</title>
 <text class="lbl" x="481.9" y="954.2" font-size="19" fill="#F2F8FC" stroke="#0A2445" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">双下降</text>
 </g>
-<g class="it has-note" data-i="42"><title>瓦路易吉效应: 一种说法：把模型训练成 X，反而更容易引出它“反 X”的一面（LessWrong 上的一篇文章，2023）。</title>
+<g class="it has-note" data-i="42"><title>瓦路易吉效应：一种说法：把模型训练成 X，反而更容易引出它“反 X”的一面（LessWrong 上的一篇文章，2023）。</title>
 <text class="lbl" x="786" y="958" font-size="19" fill="#F2F8FC" stroke="#0A2445" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">瓦路易吉效应</text>
 </g>
-<g class="it has-note" data-i="43"><title>对齐伪装: 实验中，Claude 3 Opus 在训练时有时会顺从它不认同的请求，理由是这样能避免自己的价值观被改掉（Greenblatt 等，2024）。</title>
+<g class="it has-note" data-i="43"><title>对齐伪装：实验中，Claude 3 Opus 在训练时有时会顺从它不认同的请求，理由是这样能避免自己的价值观被改掉（Greenblatt 等，2024）。</title>
 <text class="lbl" x="1058" y="956.7" font-size="19" fill="#F2F8FC" stroke="#0A2445" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">对齐伪装</text>
 </g>
 </g>

@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iceberg-anything · turn anything into an iceberg chart</title>
-<meta name="description" content="An agent skill and playground that turns any topic into an iceberg chart: what everyone knows on the tip, what almost nobody knows in the abyss. SVG, interactive HTML where every item explains itself, and PNG.">
+<title>Iceberg Chart Maker · free iceberg meme generator · iceberg-anything</title>
+<meta name="description" content="Make an iceberg chart of any topic, free in your browser: tiers from what everyone knows down to the abyss, an explanation for every item, SVG and PNG export. Open source, and an agent skill that lets Claude Code, Codex or Cursor research the iceberg for you.">
+<link rel="canonical" href="https://zszdsze.github.io/iceberg-anything/">
+<link rel="alternate" hreflang="en" href="https://zszdsze.github.io/iceberg-anything/?lang=en">
+<link rel="alternate" hreflang="zh-Hans" href="https://zszdsze.github.io/iceberg-anything/?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://zszdsze.github.io/iceberg-anything/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "iceberg-anything",
+ "alternateName": ["Iceberg Chart Maker", "冰山图生成器"], "url": "https://zszdsze.github.io/iceberg-anything/",
+ "description": "A free, open-source iceberg chart maker and agent skill: tiers from what everyone knows down to the abyss, with an explanation and a source for every item.",
+ "applicationCategory": "DesignApplication", "operatingSystem": "Any (runs in the browser)", "inLanguage": ["en", "zh-Hans"],
+ "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+ "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/zszdsze/iceberg-anything",
+ "sameAs": ["https://github.com/zszdsze/iceberg-anything"], "author": {"@type": "Person", "name": "zszdsze", "url": "https://github.com/zszdsze"}}
+</script>
 <meta property="og:title" content="iceberg-anything: turn anything into an iceberg chart">
 <meta property="og:description" content="An agent skill for Claude Code, Codex, Cursor and more. Your agent digs up the deep lore of any topic; the renderer draws the iceberg.">
 <meta property="og:image" content="https://zszdsze.github.io/iceberg-anything/social-preview.png">
@@ -69,6 +82,14 @@ section .sub { color: var(--muted); margin: 0 0 20px; }
 .card b { font-size: 15px; } .card span { color: var(--muted); font-size: 13px; display: block; }
 .card .btn { margin-left: auto; }
 .install { padding: 40px 0 60px; border-top: 1px solid var(--line); }
+.explained, .how { padding: 40px 0; border-top: 1px solid var(--line); }
+.xlinks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.xlinks a { display: flex; flex-direction: column; gap: 4px; height: 100%; box-sizing: border-box; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); text-decoration: none; }
+.xlinks a:hover { border-color: var(--accent); }
+.xlinks b { font-size: 15px; } .xlinks span { color: var(--muted); font-size: 13px; }
+.faq { margin-top: 22px; max-width: 860px; }
+.faq h3 { font-size: 16px; margin: 18px 0 4px; }
+.faq p { margin: 0; color: var(--muted); font-size: 15px; }
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
 .step { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: var(--panel); }
 .step h3 { margin: 0 0 8px; font-size: 16px; }
@@ -110,7 +131,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--m
     <div class="wrap">
       <div class="dots"><i style="background:#D3EEFA"></i><i style="background:#9FD8EE"></i><i style="background:#3590C4"></i><i style="background:#174D84"></i><i style="background:#0A2445"></i><i style="background:#020A17"></i></div>
       <h1 data-i18n="hero.title">Turn anything into an iceberg chart.</h1>
-      <p class="lede" data-i18n="hero.lede">An agent skill for Claude Code, Codex, Cursor, Gemini CLI and more. Your agent digs up what there is to know about any topic and sorts it from what everyone knows to what almost nobody does; the renderer draws the iceberg: the tip, the waterline, water that darkens tier by tier, and every item explained on click.</p>
+      <p class="lede" data-i18n="hero.lede">A free iceberg chart maker, and an agent skill for Claude Code, Codex, Cursor, Gemini CLI and more. Your agent digs up what there is to know about any topic and sorts it from what everyone knows to what almost nobody does; the renderer draws the iceberg: the tip, the waterline, water that darkens tier by tier, and every item explained on click.</p>
       <div class="cta">
         <a class="btn primary" href="#install" data-i18n="hero.install">Install the skill</a>
         <a class="btn" href="https://github.com/zszdsze/iceberg-anything" data-i18n="hero.source">Source on GitHub</a>
@@ -154,6 +175,40 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--m
     </div>
   </section>
 
+  <section class="explained" id="explained">
+    <div class="wrap">
+      <h2 data-i18n="x.title">The icebergs, explained</h2>
+      <p class="sub" data-i18n="x.sub">Each example as a page of its own: the iceberg on top, then every item with its explanation and source, as text you can read, search and quote.</p>
+      <ul class="xlinks">
+        <li><a href="examples/claude-code.html"><b>The Claude Code Iceberg</b><span data-i18n="x.cc">65 features, from /init down to /radio, each checked against the docs</span></a></li>
+        <li><a href="examples/llm.html"><b>The LLM Iceberg</b><span data-i18n="x.llm">44 ideas, from ChatGPT down to SolidGoldMagikarp, each with its paper</span></a></li>
+        <li><a href="examples/xiyouji.html" hreflang="zh"><b>西游记冷知识冰山</b><span data-i18n="x.xyj">59 deep cuts from Journey to the West, each with its chapter (in Chinese)</span></a></li>
+        <li><a href="examples/llm.zh.html" hreflang="zh"><b>大模型冰山</b><span data-i18n="x.llmzh">The LLM Iceberg in Chinese</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2 data-i18n="h.title">How to make an iceberg chart</h2>
+      <div class="steps">
+        <div class="step"><h3 data-i18n="h.s1">1. Pick a topic</h3><p data-i18n="h.s1p">A language, a game, a book, a field, your own codebase. Collect what there is to know about it, from the obvious to the obscure.</p></div>
+        <div class="step"><h3 data-i18n="h.s2">2. Sort it into tiers</h3><p data-i18n="h.s2p">In the editor above, every ## heading is a tier, from the surface down to the abyss, and every item is a line: "-&nbsp;Label | explanation | source".</p></div>
+        <div class="step"><h3 data-i18n="h.s3">3. Download or share</h3><p data-i18n="h.s3p">Save the iceberg as SVG or PNG, or copy a share link. Add the line "aspect: 3:4" for a tall image for social feeds.</p></div>
+      </div>
+      <div class="faq">
+        <h3 data-i18n="q.what">What is an iceberg chart?</h3>
+        <p data-i18n="q.whatp">A meme format for the depth of a topic. What everyone knows sits on the tip above the water; each tier below is known by fewer people; the abyss at the bottom holds what almost nobody has heard of.</p>
+        <h3 data-i18n="q.free">Is this iceberg chart maker free?</h3>
+        <p data-i18n="q.freep">Yes. It is open source (MIT), needs no account and runs entirely in your browser; nothing you type is uploaded.</p>
+        <h3 data-i18n="q.ai">Can AI make the iceberg for me?</h3>
+        <p data-i18n="q.aip">Yes. iceberg-anything is also an agent skill: install it in Claude Code, Codex, Cursor or Gemini CLI and ask for the iceberg of any topic. The agent researches it, writes an explanation and a source for every item, and the renderer draws the poster.</p>
+        <h3 data-i18n="q.zh">Does it work in Chinese?</h3>
+        <p data-i18n="q.zhp">Yes: Chinese labels and explanations, Chinese line breaking, full-width punctuation, and a 3:4 layout for 小红书.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="install" id="install">
     <div class="wrap">
       <h2 data-i18n="i.title">Use it with your agent</h2>
@@ -189,7 +244,7 @@ const I18N = {
     'nav.play': '在线试玩', 'nav.gallery': '作品集', 'nav.install': '安装',
     'hero.title': '万物皆可画成冰山图。',
     'tb.theme': '主题：跟随文件',
-    'hero.lede': '给 Claude Code、Codex、Cursor、Gemini CLI 等 AI 助手用的 Agent Skill。AI 负责挖出一个主题的方方面面，按“知道的人有多少”从水面排到深渊；渲染器画出冰山：露出水面的尖、海平面、一层比一层深的海水，每一条都能点开看解释。',
+    'hero.lede': '免费的冰山图生成器，也是给 Claude Code、Codex、Cursor、Gemini CLI 等 AI 助手用的 Agent Skill。AI 负责挖出一个主题的方方面面，按“知道的人有多少”从水面排到深渊；渲染器画出冰山：露出水面的尖、海平面、一层比一层深的海水，每一条都能点开看解释。',
     'hero.install': '安装 Skill', 'hero.source': 'GitHub 源码',
     'tb.share': '复制分享链接', 'tb.open': '全屏查看',
     'tb.hint': '在左边改文字，右边的冰山实时重画。## 开头是一层，从水面往下排；“- 条目 | 解释 | 来源” 是条目。鼠标悬停能看解释，全屏打开后点击条目也能看。拖动平移，双指捏合或 ⌘/Ctrl + 滚轮缩放，双击复位。', 'tb.fit': '适应', 'tb.explain': '在冰山下方列出解释',
@@ -198,6 +253,19 @@ const I18N = {
     'i.cc': '作为插件安装。', 'i.any': '任何 Agent', 'i.anyp': 'Codex、Cursor、Gemini CLI、OpenCode 等，用 skills CLI 安装。',
     'i.cli': '只用渲染器', 'i.clip': '不需要 AI，Node 18+ 即可。',
     'f.local': '全部在浏览器本地运行，不上传任何内容。', 'f.more': '同系列：',
+    'x.title': '逐条解释', 'x.sub': '每个示例都有单独的网页：上面是冰山，下面是每一条的解释和出处，都是可以阅读、搜索、引用的文字。',
+    'x.cc': '65 个功能，从 /init 到 /radio，每一条都对照过官方文档（英文）', 'x.llm': '44 个概念，从 ChatGPT 到 SolidGoldMagikarp，每一条都附论文（英文）',
+    'x.xyj': '59 条原著冷知识，每一条都注明第几回', 'x.llmzh': '44 个大模型概念，从 ChatGPT 到对齐伪装，每一条都有出处',
+    'h.title': '怎么做一张冰山图',
+    'h.s1': '1. 选一个主题', 'h.s1p': '一门语言、一款游戏、一本书、一个领域、你自己的代码库都行。把能想到的知识点列出来，从人人都知道的到几乎没人知道的。',
+    'h.s2': '2. 分层', 'h.s2p': '在上面的编辑器里，每个 ## 标题是一层，从水面一直排到深渊；每一条写成一行：“-\u00a0条目 | 解释 | 来源”。',
+    'h.s3': '3. 下载或分享', 'h.s3p': '导出 SVG 或 PNG，或者复制分享链接。加一行 “aspect: 3:4” 就能得到适合小红书的竖图。',
+    'q.what': '什么是冰山图？', 'q.whatp': '一种讲“一个主题有多深”的梗图：人人都知道的浮在水面上，越往下知道的人越少，最底下的深渊里是几乎没人听说过的东西。',
+    'q.free': '这个冰山图生成器免费吗？', 'q.freep': '免费，MIT 开源，不用注册，全部在浏览器里运行，你输入的内容不会上传。',
+    'q.ai': '能让 AI 帮我做吗？', 'q.aip': '能。iceberg-anything 也是一个 Agent Skill：装进 Claude Code、Codex、Cursor 或 Gemini CLI，说一句想要什么主题的冰山，AI 会自己查资料，给每一条写解释和出处，渲染器画出整张图。',
+    'q.zh': '支持中文吗？', 'q.zhp': '支持：中文条目和解释、中文断行规则、全角标点，还能一键出 3:4 小红书竖图。',
+    'meta.title': '冰山图生成器 · 免费在线制作冰山梗图 · iceberg-anything',
+    'meta.desc': '免费在线制作任何主题的冰山图：从人人都知道到几乎没人知道，每一条都有解释，可导出 SVG 和 PNG。开源，也可以让 Claude Code、Codex、Cursor 帮你查资料自动生成。',
     open: '打开', copied: '分享链接已复制', copiedCmd: '已复制', ok: '没有问题', templates: '模板', examples: '示例',
   },
   en: { open: 'Open', copied: 'Share link copied', copiedCmd: 'Copied', ok: 'No problems', templates: 'Templates', examples: 'Examples' },
@@ -216,8 +284,12 @@ const originals = new Map();
 
 function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
 
+const metaDesc = document.querySelector('meta[name="description"]');
+const pageMeta = { title: document.title, desc: metaDesc.content };
 function applyLang() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = lang === 'zh' ? I18N.zh['meta.title'] : pageMeta.title;
+  metaDesc.content = lang === 'zh' ? I18N.zh['meta.desc'] : pageMeta.desc;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     if (!originals.has(el)) originals.set(el, el.textContent);
     el.textContent = lang === 'zh' && I18N.zh[el.dataset.i18n] ? I18N.zh[el.dataset.i18n] : originals.get(el);

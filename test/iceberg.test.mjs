@@ -165,6 +165,17 @@ test('Chinese explanations wrap inside their column, with quotes and ellipses me
   assert.equal(textWidth('“”', 10), 2 * 0.54 * 10, 'outside a Chinese layout the marks are narrow again');
 });
 
+test('the HTML page describes itself for search and link previews, and credits only when credit is on', () => {
+  const page = (text) => { const r = compile(text); return renderHTML(r.scene, r.svg); };
+  const en = page('# The Git Iceberg\n> From commit to reflog\n## Everyone\n- commit | saves a snapshot\n## Deep\n- reflog | where lost commits are');
+  assert.match(en, /<meta name="description" content="From commit to reflog. 2 items in 2 tiers, each one explained.">/);
+  assert.match(en, /<meta property="og:title" content="The Git Iceberg">/);
+  assert.match(en, /<footer class="made"><a href="https:\/\/github.com\/zszdsze\/iceberg-anything">/);
+  const zh = page('# 西游记冰山\n## 人人都知道\n- 大闹天宫 | 偷吃蟠桃\n- 紧箍咒 | 定心真言\n- 筋斗云');
+  assert.match(zh, /<meta name="description" content="共 3 条，分 1 层，从人人都知道排到几乎没人知道。">/, 'no "each explained" when one item has no explanation');
+  assert.ok(!page('credit: off\n## A\n- a | b').includes('class="made"'), 'credit: off removes the link too');
+});
+
 test('aspect: 3:4 stretches the bands; a taller iceberg keeps its height and says so', () => {
   const small = compile(`aspect: 3:4\n${make([4, 4, 4, 3])}`);
   assert.ok(Math.abs(small.scene.H - 1280 / 0.75) < 2, `H ${small.scene.H}`);

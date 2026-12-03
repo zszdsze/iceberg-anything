@@ -796,7 +796,7 @@ export function renderSVG(scene, src = '') {
   o.push('<g class="items">');
   for (const p of scene.placed) {
     const { it } = p;
-    const tip = it.note ? `${it.label.replace(/\n/g, ' ')}: ${it.note}` : it.label.replace(/\n/g, ' ');
+    const tip = it.note ? `${it.label.replace(/\n/g, ' ')}${scene.lang === 'zh' ? labelSep(it.label, 'zh') : ': '}${it.note}` : it.label.replace(/\n/g, ' ');
     o.push(`<g class="it${it.note ? ' has-note' : ''}" data-i="${p.num - 1}"><title>${esc(tip)}</title>`);
     p.lines.forEach((l, j) => {
       const tx = p.x, ty = p.y + j * scene.LH;
@@ -862,8 +862,14 @@ export function renderHTML(scene, rawSvg) {
   const svg = rawSvg.replace(/<metadata([^>]*)><!\[CDATA\[([\s\S]*?)\]\]><\/metadata>/, (m, attrs, body) => `<metadata${attrs}>${esc(body.replace(/\]\]\]\]><!\[CDATA\[>/g, ']]>'))}</metadata>`);
   const zh = lang === 'zh';
   const ui = zh
-    ? { lang: 'zh-CN', hint: '点击条目看解释 · ← → 切换', close: '关闭', source: '来源：', paren: ['（', '）'], explained: '逐条解释', level: (n) => `第 ${n} 层` }
-    : { lang: 'en', hint: 'Click an item to read about it · ← → to step through', close: 'Close', source: 'Source: ', paren: [' (', ')'], explained: 'Explained', level: (n) => `Level ${n}` };
+    ? { lang: 'zh-CN', hint: '点击条目看解释 · ← → 切换', close: '关闭', source: '来源：', paren: ['（', '）'], explained: '逐条解释', level: (n) => `第 ${n} 层`, made: '用 iceberg-anything 绘制 · 开源免费，万物皆可画成冰山图',
+      summary: (n, m, all, short) => `共 ${n} 条，分 ${m} 层${short ? '' : '，从人人都知道排到几乎没人知道'}${all ? '，每一条都有解释' : ''}。` }
+    : { lang: 'en', hint: 'Click an item to read about it · ← → to step through', close: 'Close', source: 'Source: ', paren: [' (', ')'], explained: 'Explained', level: (n) => `Level ${n}`, made: 'Made with iceberg-anything, a free, open-source iceberg chart maker',
+      summary: (n, m, all, short) => `${n} items in ${m} tiers${short ? '' : ', from what everyone knows to what almost nobody does'}${all ? ', each one explained' : ''}.` };
+  // for search results and link previews: the subtitle, then what the page holds
+  const sub = (doc.subtitle || '').replace(/\n/g, ' ').trim();
+  const summary = ui.summary(doc.items.length, doc.tiers.filter((t) => t.items.length).length, doc.items.every((it) => it.note), !!sub);
+  const description = sub ? `${sub}${/[.!?。！？]$/.test(sub) ? '' : zh ? '。' : '.'}${zh ? '' : ' '}${summary}` : summary;
   // every explanation as plain text under the poster (readable on a phone, searchable, copyable),
   // unless --explain already printed them into the picture
   const isUrl = (u) => /^https?:\/\/\S+$/.test(u);
@@ -884,6 +890,11 @@ export function renderHTML(scene, rawSvg) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(doc.title || 'Iceberg')}</title>
+<meta name="description" content="${esc(description)}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(doc.title || 'Iceberg')}">
+<meta property="og:description" content="${esc(description)}">
+<meta name="twitter:card" content="summary">
 <meta name="generator" content="iceberg-anything ${VERSION}">
 <style>
   html,body{margin:0;background:${bg};color:${T.light};font-family:${scene.font};}
@@ -912,12 +923,16 @@ export function renderHTML(scene, rawSvg) {
   .list a{overflow-wrap:anywhere;}
   @media (max-width:640px){.panel{bottom:12px;right:12px;width:calc(100vw - 24px);}.list{padding:4px 16px 40px;}}
   .list{padding-bottom:48px;}
+  .made{max-width:${scene.W}px;margin:0 auto;padding:0 48px 40px;box-sizing:border-box;font-size:12px;color:${T.lightMuted};}
+  .made a{color:inherit;}
+  @media (max-width:640px){.made{padding:0 16px 32px;}}
 </style>
 </head>
 <body>
 <header class="top"><span class="hint">${ui.hint}</span><span class="bar"><button id="dl-svg">SVG</button><button id="dl-png">PNG</button></span></header>
 <main id="stage">${svg}</main>
 ${list}
+${scene.credit ? `<footer class="made"><a href="https://github.com/zszdsze/iceberg-anything">${esc(ui.made)}</a></footer>` : ''}
 <div class="panel" id="panel" role="dialog" aria-live="polite"><button class="x" id="close" aria-label="${ui.close}">×</button><div class="lv" id="lv"></div><h2 id="ttl"></h2><p id="note"></p><a id="src" target="_blank" rel="noopener"></a></div>
 <script>
 (() => {
