@@ -1,0 +1,332 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="iceberg" viewBox="0 0 1280 1247" width="1280" height="1247" font-family='"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif'>
+<metadata id="iceberg-source" data-generator="iceberg-anything 0.1.0"><![CDATA[# The Claude Code Iceberg
+> From the commands every user types to the corners almost nobody has found
+
+theme: paper
+footnote: Unofficial fan chart, not made or endorsed by Anthropic. Facts checked against claude --help (v2.1.335) and code.claude.com/docs on 2026-12-03.
+
+## Everyone knows | Day one
+- claude | Type claude in a project folder and it reads your code, edits files and runs commands in an interactive session. | https://code.claude.com/docs/en/overview
+- CLAUDE.md | A Markdown file of project instructions, such as build commands and conventions, that loads into every session. | https://code.claude.com/docs/en/memory
+- /init | Writes a starter CLAUDE.md for the project you are in. | https://code.claude.com/docs/en/commands
+- Plan mode | Claude reads, explores and writes a plan, but does not edit your source until you approve it. | https://code.claude.com/docs/en/permission-modes
+- Shift+Tab | Cycles the permission modes: Manual, accept edits and plan, then bypass and auto where they are available. | https://code.claude.com/docs/en/interactive-mode
+- /clear | Starts a new conversation with empty context. | https://code.claude.com/docs/en/commands
+- Esc | Stops Claude mid-turn so you can redirect it; the work done so far is kept. | https://code.claude.com/docs/en/interactive-mode
+- /compact | Summarizes the conversation so far to free up context; pass instructions to steer the summary. | https://code.claude.com/docs/en/commands
+- @ file mentions | Type @ to autocomplete a path; the file goes into the conversation without waiting for Claude to read it. | https://code.claude.com/docs/en/common-workflows
+- /model | Switches the model. Aliases such as opus and sonnet point at the recommended version, so you never type version numbers. | https://code.claude.com/docs/en/model-config
+
+## Daily users | Muscle memory
+- claude -c | Continues the most recent conversation in this folder; claude -r picks an earlier one by ID or name. | https://code.claude.com/docs/en/sessions
+- Esc Esc | On an empty prompt, double Esc opens the rewind menu: restore code, conversation or both to an earlier prompt. | https://code.claude.com/docs/en/checkpointing
+- ! shell mode | Start a prompt with ! to run a command yourself; its output is added to the session for Claude to respond to. | https://code.claude.com/docs/en/interactive-mode
+- claude -p | Print mode: answer one prompt and exit, for scripts, pipes and CI. | https://code.claude.com/docs/en/headless
+- MCP servers | claude mcp add connects outside tools and data, such as Sentry or Notion, through the Model Context Protocol. | https://code.claude.com/docs/en/mcp
+- Paste a screenshot | Ctrl+V pastes an image from the clipboard into the prompt (Cmd+V in iTerm2, Alt+V on Windows). | https://code.claude.com/docs/en/interactive-mode
+- /context | Draws what fills the context window as a colored grid, with suggestions for what to trim. | https://code.claude.com/docs/en/commands
+- /usage | Session cost, plan usage limits and activity stats; /cost and /stats are aliases. | https://code.claude.com/docs/en/commands
+- Auto mode | A second model, the classifier, reviews actions instead of asking you. Since v2.1.283 it is the starting mode in the terminal wherever it is available. | https://code.claude.com/docs/en/permission-modes
+- ultrathink | Put the word in a prompt and it turns rainbow where it can raise that turn to xhigh effort. | https://code.claude.com/docs/en/model-config
+
+## Power users | Making it yours
+- Skills | A folder with a SKILL.md. Only its name and description sit in context; the body loads when a task needs it or when you type /name. | https://code.claude.com/docs/en/skills
+- Subagents | Helpers with their own context window, prompt and tools, defined in .claude/agents/; they do the noisy work and return a summary. | https://code.claude.com/docs/en/sub-agents
+- Hooks | Commands, HTTP calls, prompts or agents that run at lifecycle events such as PreToolUse or Stop; a command that exits with code 2 blocks the action. | https://code.claude.com/docs/en/hooks
+- Plugins | A directory of skills, agents, hooks and MCP servers that installs as one unit, usually from a marketplace with /plugin. | https://code.claude.com/docs/en/plugins/overview
+- claude -w | Starts the session in its own git worktree under .claude/worktrees/, so parallel sessions don't collide. | https://code.claude.com/docs/en/worktrees
+- Output styles | Change how Claude answers for a whole session: Proactive, Concise, Explanatory, Learning or a style of your own. | https://code.claude.com/docs/en/output-styles
+- Status line | Any script you like: it gets session JSON on stdin, and whatever it prints becomes the bar at the bottom. | https://code.claude.com/docs/en/statusline
+- Auto memory | Claude keeps its own notes in MEMORY.md; the first 200 lines or 25KB load at the start of each session. | https://code.claude.com/docs/en/memory
+- --dangerously-skip-permissions | Bypasses permission prompts (deny rules still apply); the help text recommends it only for sandboxes with no internet access. | https://code.claude.com/docs/en/permission-modes
+- /btw | Ask a side question about the session without adding it to the conversation. | https://code.claude.com/docs/en/interactive-mode
+
+## Config tinkerers | Flags and files
+- .claude/rules/ | Instruction files that can carry a paths: field, so they load only when Claude works on matching files. | https://code.claude.com/docs/en/memory
+- @imports | CLAUDE.md can pull in other files with @path, up to four hops deep; inside backticks, @path stays plain text. | https://code.claude.com/docs/en/memory
+- AGENTS.md | Since v2.1.277 Claude Code reads AGENTS.md as project instructions, so a repo set up for other coding agents works as it is. | https://code.claude.com/docs/en/memory
+- opusplan | A model alias that plans with Opus and switches to Sonnet to carry the plan out. | https://code.claude.com/docs/en/model-config
+- claude mcp serve | Turns Claude Code itself into a stdio MCP server that other apps can connect to. | https://code.claude.com/docs/en/mcp
+- --json-schema | With -p, Claude finishes the task and returns JSON validated against your schema. | https://code.claude.com/docs/en/cli-reference
+- /sandbox | An OS-enforced boundary around shell commands: Seatbelt on macOS, bubblewrap on Linux and WSL2. | https://code.claude.com/docs/en/sandboxing
+- /goal | Set a condition and Claude keeps taking turns until a model judges it met. | https://code.claude.com/docs/en/goal
+- claude agents | One screen to dispatch and watch background sessions that keep running with no terminal attached; claude --bg starts one. | https://code.claude.com/docs/en/agent-view
+
+## Old hands | How it used to be
+- GA in 1.0.0 | Claude Code became generally available on May 22, 2025, together with the Sonnet 4 and Opus 4 models. | https://code.claude.com/docs/en/changelog
+- Commands became skills | Custom slash commands arrived in 0.2.31 as Markdown files in .claude/commands/; they have since been merged into skills, and old files still work. | https://code.claude.com/docs/en/skills
+- Claude Agent SDK | Version 2.0.0 (September 29, 2025) renamed the Claude Code SDK to the Claude Agent SDK. | https://code.claude.com/docs/en/changelog
+- The # shortcut | From 0.2.54, starting a message with # added it to memory. Removed in 2.0.70 (December 2025): ask Claude to edit CLAUDE.md instead. | https://code.claude.com/docs/en/changelog
+- /vim | Removed in v2.1.92; Vim keys now live in /config under Editor mode. | https://code.claude.com/docs/en/commands
+- npm goes native | Since 2.1.15, npm installs show a deprecation notice; claude install moves you to the native build. | https://code.claude.com/docs/en/changelog
+- "think harder" | In 0.2.44, think, think harder or ultrathink switched on thinking. Today only ultrathink is a keyword; the rest is ordinary prompt text. | https://code.claude.com/docs/en/model-config
+- claude config | Version 2.0.0 unshipped the claude config command; settings now live in settings.json and /config. | https://code.claude.com/docs/en/changelog
+
+## Docs divers | The fine print
+- HTML comments vanish | Block-level <!-- comments --> in CLAUDE.md are stripped before Claude sees them: notes for humans that cost no tokens. | https://code.claude.com/docs/en/memory
+- Lazy CLAUDE.md | CLAUDE.md files in subfolders load only once Claude reads or edits a file in that folder. | https://code.claude.com/docs/en/memory
+- Rewind skips Bash | /rewind restores what Claude's file-editing tools changed; a file only touched by Bash commands stays as it is. | https://code.claude.com/docs/en/checkpointing
+- New model, cold cache | Each model has its own prompt cache, so switching models re-processes the whole conversation uncached. | https://code.claude.com/docs/en/prompt-caching
+- --bare | Skips hooks, plugins, MCP servers, auto memory and CLAUDE.md discovery so scripted calls start faster; sets CLAUDE_CODE_SIMPLE=1. | https://code.claude.com/docs/en/cli-reference
+- Explore skips CLAUDE.md | The built-in Explore and Plan subagents start without your CLAUDE.md files, to keep research fast and cheap. | https://code.claude.com/docs/en/sub-agents
+- Transcripts are JSONL | Each session is a JSONL file under ~/.claude/projects, swept after 30 days by default and not encrypted at rest. | https://code.claude.com/docs/en/claude-directory
+- --help is incomplete | claude --help does not list every flag; --max-turns, for one, is documented but missing from it. | https://code.claude.com/docs/en/cli-reference
+- Repos can't pick auto | A defaultMode of auto or bypassPermissions has no effect in project or local settings; it has to go in ~/.claude/settings.json. | https://code.claude.com/docs/en/settings-reference
+
+## Almost nobody | The abyss
+- /radio | Opens Claude FM, a lo-fi radio stream, in your browser; with no browser it prints the stream URL. | https://code.claude.com/docs/en/commands
+- /stickers | A built-in command that checks whether Claude Code stickers are available. | https://code.claude.com/docs/en/commands
+- Invisible characters | Zero-width spaces, bidi controls and Unicode tag characters are stripped from prompts, so pasted text can't hide instructions you never saw. | https://code.claude.com/docs/en/interactive-mode
+- find is bfs, grep is ugrep | On macOS, Linux and WSL there are no Glob or Grep tools by default; find and grep in Claude's shell are embedded bfs and ugrep. | https://code.claude.com/docs/en/tools-reference
+- Rewind past /clear | After /clear, the rewind menu offers "/resume <id> (previous session)" to bring the cleared conversation back, until you exit. | https://code.claude.com/docs/en/checkpointing
+- context: fork doesn't fork | Despite the name, a skill with context: fork runs in a new subagent that never sees your conversation. | https://code.claude.com/docs/en/skills
+- /goal is a Stop hook | /goal is a built-in shortcut for a session-scoped, prompt-based Stop hook. Any Stop hook that blocks 8 times in a row with no tool call in between gets overridden. | https://code.claude.com/docs/en/hooks
+- /heapdump | A hidden command that writes a heap snapshot. The .heapsnapshot holds your conversation and credentials, so share only the diagnostics file. | https://code.claude.com/docs/en/commands
+- spinnerVerbs | The spinner's "Accomplishing", "Architecting", "Baking"... come from a list you can extend or replace in settings. | https://code.claude.com/docs/en/settings-reference
+]]></metadata>
+<defs>
+<linearGradient id="ib-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F2E6"/><stop offset="1" stop-color="#ECE2CC"/></linearGradient>
+<linearGradient id="ib-tip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EEEBE1"/></linearGradient>
+<linearGradient id="ib-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.24"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.08800000000000001"/></linearGradient>
+</defs>
+<style>.iceberg .it{cursor:default}.iceberg .it.has-note{cursor:pointer}.iceberg .lbl{font-weight:700}</style>
+<rect x="0" y="0" width="1280" height="351.7" fill="url(#ib-sky)"/>
+<rect x="0" y="351.7" width="1280" height="134.2" fill="#C3D7D3"/>
+<rect x="0" y="485.4" width="1280" height="134.2" fill="#8BB2B0"/>
+<rect x="0" y="619.1" width="1280" height="134.2" fill="#5C898F"/>
+<rect x="0" y="752.8" width="1280" height="134.2" fill="#3B616C"/>
+<rect x="0" y="886.5" width="1280" height="175.1" fill="#25404A"/>
+<rect x="0" y="1061.1" width="1280" height="186.4" fill="#15252D"/>
+<path d="M939.6 351.7L984.4 377.7L1034.4 391.2L1065.1 423.6L1094.3 457.5L1128.9 486L1155.5 525.4L1171.9 570L1192.5 612.4L1171.4 655.2L1169.3 704.4L1147 746.7L1120 776.8L1093.6 807.2L1077.4 845.8L1047 873.1L1006.3 907L972.7 948.4L933.4 983.8L893.8 1015L851.5 1043L815.3 1078.6L785.1 1114.4L747.1 1141.8L728.9 1141.8L706.2 1118.1L676.8 1086.7L638.7 1066.4L606.2 1039.1L575 1011.9L542.7 986.1L509.4 961.4L483.5 928.4L453.7 897L428.6 861.3L394.8 833.7L365.3 802L334.7 758.4L316.9 708.7L297.2 659.8L315.3 614.1L325 566.5L329 517.6L362.9 483.3L392.9 445.6L421.8 407L463.5 395.7L498.1 369.9L536.4 351.7Z" fill="url(#ib-body)" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M777.5 351.7L794.2 397.1L812.5 441.8L831.7 486.2L852.8 529.6L874.3 572.9L872.6 624.3L864.7 674.7L850.5 724.3L840.2 774.4L838 825.7L823.4 873.1L812.1 921.5L798 969.1L777.8 1014.7L765.3 1062.8L752.9 1101.5L747.1 1141.8L747.1 1141.8L785.1 1114.4L815.3 1078.6L851.5 1043L893.8 1015L933.4 983.8L972.7 948.4L1006.3 907L1047 873.1L1077.4 845.8L1093.6 807.2L1120 776.8L1147 746.7L1169.3 704.4L1171.4 655.2L1192.5 612.4L1171.9 570L1155.5 525.4L1128.9 486L1094.3 457.5L1065.1 423.6L1034.4 391.2L984.4 377.7L939.6 351.7Z" fill="#000000" fill-opacity="0.07"/>
+<path d="M540.4 351.7L554.9 333.3L568.1 313.9L586.7 296.9L607.6 282.9L625.9 262.7L643.2 241.6L659.1 225.5L678.7 214.1L697.5 199.8L714.3 183.1L730.1 179.7L749.9 200.3L773.6 193.5L797.3 217.5L812.9 233.2L828.9 248.5L850.1 264L868.4 282.9L887.4 300.7L904 320.7L920 336L935.6 351.7Z" fill="url(#ib-tip)" stroke="#A99F86" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M730.1 179.7L749.9 200.3L773.6 193.5L797.3 217.5L812.9 233.2L828.9 248.5L850.1 264L868.4 282.9L887.4 300.7L904 320.7L920 336L935.6 351.7L777.5 351.7L774.9 334L766.6 317.8L763.7 300.1L759.2 282L756 263.8L757.8 245.1L749.4 229.3L741.1 213.6L734.2 197.2Z" fill="#D9D4C6" fill-opacity="0.85"/>
+<path d="M0 351.7 Q13 348.5 26 351.7 T52 351.7 T78 351.7 T104 351.7 T130 351.7 T156 351.7 T182 351.7 T208 351.7 T234 351.7 T260 351.7 T286 351.7 T312 351.7 T338 351.7 T364 351.7 T390 351.7 T416 351.7 T442 351.7 T468 351.7 T494 351.7 T520 351.7 T546 351.7 T572 351.7 T598 351.7 T624 351.7 T650 351.7 T676 351.7 T702 351.7 T728 351.7 T754 351.7 T780 351.7 T806 351.7 T832 351.7 T858 351.7 T884 351.7 T910 351.7 T936 351.7 T962 351.7 T988 351.7 T1014 351.7 T1040 351.7 T1066 351.7 T1092 351.7 T1118 351.7 T1144 351.7 T1170 351.7 T1196 351.7 T1222 351.7 T1248 351.7 T1274 351.7 T1300 351.7 T1326 351.7" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-opacity=".95" stroke-linecap="round"/>
+<text x="48" y="179.7" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#6F6553">LEVEL 1</text>
+<text x="48" y="199.6" font-size="15.5" font-weight="700" fill="#2A2520">Everyone knows</text>
+<text x="48" y="218.4" font-size="12.5" fill="#6F6553">Day one</text>
+<text x="48" y="379.7" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#6F6553">LEVEL 2</text>
+<text x="48" y="399.7" font-size="15.5" font-weight="700" fill="#2A2520">Daily users</text>
+<text x="48" y="418.4" font-size="12.5" fill="#6F6553">Muscle memory</text>
+<line x1="0" y1="485.4" x2="1280" y2="485.4" stroke="#2A2520" stroke-opacity="0.1" stroke-width="1"/>
+<text x="48" y="513.4" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#6F6553">LEVEL 3</text>
+<text x="48" y="533.4" font-size="15.5" font-weight="700" fill="#2A2520">Power users</text>
+<text x="48" y="552.1" font-size="12.5" fill="#6F6553">Making it yours</text>
+<line x1="0" y1="619.1" x2="1280" y2="619.1" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+<text x="48" y="647.1" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#B8B19F">LEVEL 4</text>
+<text x="48" y="667.1" font-size="15.5" font-weight="700" fill="#F6F1E4">Config tinkerers</text>
+<text x="48" y="685.8" font-size="12.5" fill="#B8B19F">Flags and files</text>
+<line x1="0" y1="752.8" x2="1280" y2="752.8" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+<text x="48" y="780.8" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#B8B19F">LEVEL 5</text>
+<text x="48" y="800.8" font-size="15.5" font-weight="700" fill="#F6F1E4">Old hands</text>
+<text x="48" y="819.5" font-size="12.5" fill="#B8B19F">How it used to be</text>
+<line x1="0" y1="886.5" x2="1280" y2="886.5" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+<text x="48" y="914.5" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#B8B19F">LEVEL 6</text>
+<text x="48" y="934.5" font-size="15.5" font-weight="700" fill="#F6F1E4">Docs divers</text>
+<text x="48" y="953.2" font-size="12.5" fill="#B8B19F">The fine print</text>
+<line x1="0" y1="1061.1" x2="1280" y2="1061.1" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+<text x="48" y="1089.1" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#B8B19F">LEVEL 7</text>
+<text x="48" y="1109" font-size="15.5" font-weight="700" fill="#F6F1E4">Almost nobody</text>
+<text x="48" y="1127.8" font-size="12.5" fill="#B8B19F">The abyss</text>
+<g class="items">
+<g class="it has-note" data-i="0"><title>claude: Type claude in a project folder and it reads your code, edits files and runs commands in an interactive session.</title>
+<text class="lbl" x="333.4" y="238" font-size="19" fill="#2A2520" stroke="#F0E8D6" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">claude</text>
+</g>
+<g class="it has-note" data-i="1"><title>CLAUDE.md: A Markdown file of project instructions, such as build commands and conventions, that loads into every session.</title>
+<text class="lbl" x="485.3" y="235.6" font-size="19" fill="#2A2520" stroke="#F0E8D6" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">CLAUDE.md</text>
+</g>
+<g class="it has-note" data-i="2"><title>/init: Writes a starter CLAUDE.md for the project you are in.</title>
+<text class="lbl" x="693.4" y="235.2" font-size="19" fill="#2A2520" stroke="#F4F1E8" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">/init</text>
+</g>
+<g class="it has-note" data-i="3"><title>Plan mode: Claude reads, explores and writes a plan, but does not edit your source until you approve it.</title>
+<text class="lbl" x="826" y="233.6" font-size="19" fill="#2A2520" stroke="#F0E8D6" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Plan mode</text>
+</g>
+<g class="it has-note" data-i="4"><title>Shift+Tab: Cycles the permission modes: Manual, accept edits and plan, then bypass and auto where they are available.</title>
+<text class="lbl" x="1014" y="232.3" font-size="19" fill="#2A2520" stroke="#F0E8D6" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Shift+Tab</text>
+</g>
+<g class="it has-note" data-i="5"><title>/clear: Starts a new conversation with empty context.</title>
+<text class="lbl" x="388.8" y="272.9" font-size="19" fill="#2A2520" stroke="#F0E8D6" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">/clear</text>
+</g>
+<g class="it has-note" data-i="6"><title>Esc: Stops Claude mid-turn so you can redirect it; the work done so far is kept.</title>
+<text class="lbl" x="537.1" y="272.3" font-size="19" fill="#2A2520" stroke="#F0E8D6" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Esc</text>
+</g>
+<g class="it has-note" data-i="7"><title>/compact: Summarizes the conversation so far to free up context; pass instructions to steer the summary.</title>
+<text class="lbl" x="667.7" y="277.2" font-size="19" fill="#2A2520" stroke="#F4F1E8" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">/compact</text>
+</g>
+<g class="it has-note" data-i="8"><title>@ file mentions: Type @ to autocomplete a path; the file goes into the conversation without waiting for Claude to read it.</title>
+<text class="lbl" x="878" y="279" font-size="19" fill="#2A2520" stroke="#F0E8D6" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">@ file mentions</text>
+</g>
+<g class="it has-note" data-i="9"><title>/model: Switches the model. Aliases such as opus and sonnet point at the recommended version, so you never type version numbers.</title>
+<text class="lbl" x="1116" y="279.1" font-size="19" fill="#2A2520" stroke="#F0E8D6" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">/model</text>
+</g>
+<g class="it has-note" data-i="10"><title>claude -c: Continues the most recent conversation in this folder; claude -r picks an earlier one by ID or name.</title>
+<text class="lbl" x="323.3" y="400.3" font-size="19" fill="#2A2520" stroke="#C3D7D3" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">claude -c</text>
+</g>
+<g class="it has-note" data-i="11"><title>Esc Esc: On an empty prompt, double Esc opens the rewind menu: restore code, conversation or both to an earlier prompt.</title>
+<text class="lbl" x="486.9" y="400.8" font-size="19" fill="#2A2520" stroke="#C3D7D3" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Esc Esc</text>
+</g>
+<g class="it has-note" data-i="12"><title>! shell mode: Start a prompt with ! to run a command yourself; its output is added to the session for Claude to respond to.</title>
+<text class="lbl" x="643.1" y="403.6" font-size="19" fill="#2A2520" stroke="#C3D7D3" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">! shell mode</text>
+</g>
+<g class="it has-note" data-i="13"><title>claude -p: Print mode: answer one prompt and exit, for scripts, pipes and CI.</title>
+<text class="lbl" x="833.2" y="402.1" font-size="19" fill="#2A2520" stroke="#C3D7D3" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">claude -p</text>
+</g>
+<g class="it has-note" data-i="14"><title>MCP servers: claude mcp add connects outside tools and data, such as Sentry or Notion, through the Model Context Protocol.</title>
+<text class="lbl" x="1054" y="398.8" font-size="19" fill="#2A2520" stroke="#C3D7D3" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">MCP servers</text>
+</g>
+<g class="it has-note" data-i="15"><title>Paste a screenshot: Ctrl+V pastes an image from the clipboard into the prompt (Cmd+V in iTerm2, Alt+V on Windows).</title>
+<text class="lbl" x="414" y="444.5" font-size="19" fill="#2A2520" stroke="#C3D7D3" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Paste a screenshot</text>
+</g>
+<g class="it has-note" data-i="16"><title>/context: Draws what fills the context window as a colored grid, with suggestions for what to trim.</title>
+<text class="lbl" x="618.1" y="445.8" font-size="19" fill="#2A2520" stroke="#C3D7D3" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">/context</text>
+</g>
+<g class="it has-note" data-i="17"><title>/usage: Session cost, plan usage limits and activity stats; /cost and /stats are aliases.</title>
+<text class="lbl" x="769.7" y="445.3" font-size="19" fill="#2A2520" stroke="#C3D7D3" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">/usage</text>
+</g>
+<g class="it has-note" data-i="18"><title>Auto mode: A second model, the classifier, reviews actions instead of asking you. Since v2.1.283 it is the starting mode in the terminal wherever it is available.</title>
+<text class="lbl" x="906.3" y="439.8" font-size="19" fill="#2A2520" stroke="#C3D7D3" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Auto mode</text>
+</g>
+<g class="it has-note" data-i="19"><title>ultrathink: Put the word in a prompt and it turns rainbow where it can raise that turn to xhigh effort.</title>
+<text class="lbl" x="1094" y="443.4" font-size="19" fill="#2A2520" stroke="#C3D7D3" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">ultrathink</text>
+</g>
+<g class="it has-note" data-i="20"><title>Skills: A folder with a SKILL.md. Only its name and description sit in context; the body loads when a task needs it or when you type /name.</title>
+<text class="lbl" x="339.4" y="538.4" font-size="19" fill="#2A2520" stroke="#8BB2B0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Skills</text>
+</g>
+<g class="it has-note" data-i="21"><title>Subagents: Helpers with their own context window, prompt and tools, defined in .claude/agents/; they do the noisy work and return a summary.</title>
+<text class="lbl" x="489" y="535.9" font-size="19" fill="#2A2520" stroke="#8BB2B0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Subagents</text>
+</g>
+<g class="it has-note" data-i="22"><title>Hooks: Commands, HTTP calls, prompts or agents that run at lifecycle events such as PreToolUse or Stop; a command that exits with code 2 blocks the action.</title>
+<text class="lbl" x="684.6" y="537.7" font-size="19" fill="#2A2520" stroke="#8BB2B0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Hooks</text>
+</g>
+<g class="it has-note" data-i="23"><title>Plugins: A directory of skills, agents, hooks and MCP servers that installs as one unit, usually from a marketplace with /plugin.</title>
+<text class="lbl" x="839.7" y="532.5" font-size="19" fill="#2A2520" stroke="#8BB2B0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Plugins</text>
+</g>
+<g class="it has-note" data-i="24"><title>claude -w: Starts the session in its own git worktree under .claude/worktrees/, so parallel sessions don't collide.</title>
+<text class="lbl" x="1005.8" y="536.7" font-size="19" fill="#2A2520" stroke="#8BB2B0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">claude -w</text>
+</g>
+<g class="it has-note" data-i="25"><title>Output styles: Change how Claude answers for a whole session: Proactive, Concise, Explanatory, Learning or a style of your own.</title>
+<text class="lbl" x="334" y="578.9" font-size="19" fill="#2A2520" stroke="#8BB2B0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Output styles</text>
+</g>
+<g class="it has-note" data-i="26"><title>Status line: Any script you like: it gets session JSON on stdin, and whatever it prints becomes the bar at the bottom.</title>
+<text class="lbl" x="494.7" y="573.1" font-size="19" fill="#2A2520" stroke="#8BB2B0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Status line</text>
+</g>
+<g class="it has-note" data-i="27"><title>Auto memory: Claude keeps its own notes in MEMORY.md; the first 200 lines or 25KB load at the start of each session.</title>
+<text class="lbl" x="639.6" y="577.9" font-size="19" fill="#2A2520" stroke="#8BB2B0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Auto memory</text>
+</g>
+<g class="it has-note" data-i="28"><title>--dangerously-skip-permissions: Bypasses permission prompts (deny rules still apply); the help text recommends it only for sandboxes with no internet access.</title>
+<text class="lbl" x="798" y="579.2" font-size="19" fill="#2A2520" stroke="#8BB2B0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">--dangerously-skip-permissions</text>
+</g>
+<g class="it has-note" data-i="29"><title>/btw: Ask a side question about the session without adding it to the conversation.</title>
+<text class="lbl" x="1118" y="579.4" font-size="19" fill="#2A2520" stroke="#8BB2B0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">/btw</text>
+</g>
+<g class="it has-note" data-i="30"><title>.claude/rules/: Instruction files that can carry a paths: field, so they load only when Claude works on matching files.</title>
+<text class="lbl" x="311.8" y="667.3" font-size="19" fill="#F6F1E4" stroke="#5C898F" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">.claude/rules/</text>
+</g>
+<g class="it has-note" data-i="31"><title>@imports: CLAUDE.md can pull in other files with @path, up to four hops deep; inside backticks, @path stays plain text.</title>
+<text class="lbl" x="501.3" y="667.1" font-size="19" fill="#F6F1E4" stroke="#5C898F" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">@imports</text>
+</g>
+<g class="it has-note" data-i="32"><title>AGENTS.md: Since v2.1.277 Claude Code reads AGENTS.md as project instructions, so a repo set up for other coding agents works as it is.</title>
+<text class="lbl" x="651.9" y="666.7" font-size="19" fill="#F6F1E4" stroke="#5C898F" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">AGENTS.md</text>
+</g>
+<g class="it has-note" data-i="33"><title>opusplan: A model alias that plans with Opus and switches to Sonnet to carry the plan out.</title>
+<text class="lbl" x="831.2" y="671" font-size="19" fill="#F6F1E4" stroke="#5C898F" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">opusplan</text>
+</g>
+<g class="it has-note" data-i="34"><title>claude mcp serve: Turns Claude Code itself into a stdio MCP server that other apps can connect to.</title>
+<text class="lbl" x="976.2" y="671.3" font-size="19" fill="#F6F1E4" stroke="#5C898F" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">claude mcp serve</text>
+</g>
+<g class="it has-note" data-i="35"><title>--json-schema: With -p, Claude finishes the task and returns JSON validated against your schema.</title>
+<text class="lbl" x="405.6" y="712.5" font-size="19" fill="#F6F1E4" stroke="#5C898F" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">--json-schema</text>
+</g>
+<g class="it has-note" data-i="36"><title>/sandbox: An OS-enforced boundary around shell commands: Seatbelt on macOS, bubblewrap on Linux and WSL2.</title>
+<text class="lbl" x="652.4" y="707.2" font-size="19" fill="#F6F1E4" stroke="#5C898F" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">/sandbox</text>
+</g>
+<g class="it has-note" data-i="37"><title>/goal: Set a condition and Claude keeps taking turns until a model judges it met.</title>
+<text class="lbl" x="848.4" y="707.4" font-size="19" fill="#F6F1E4" stroke="#5C898F" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">/goal</text>
+</g>
+<g class="it has-note" data-i="38"><title>claude agents: One screen to dispatch and watch background sessions that keep running with no terminal attached; claude --bg starts one.</title>
+<text class="lbl" x="1005.9" y="709.7" font-size="19" fill="#F6F1E4" stroke="#5C898F" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">claude agents</text>
+</g>
+<g class="it has-note" data-i="39"><title>GA in 1.0.0: Claude Code became generally available on May 22, 2025, together with the Sonnet 4 and Opus 4 models.</title>
+<text class="lbl" x="311.3" y="800.1" font-size="19" fill="#F6F1E4" stroke="#3B616C" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">GA in 1.0.0</text>
+</g>
+<g class="it has-note" data-i="40"><title>Commands became skills: Custom slash commands arrived in 0.2.31 as Markdown files in .claude/commands/; they have since been merged into skills, and old files still work.</title>
+<text class="lbl" x="473.7" y="803.6" font-size="19" fill="#F6F1E4" stroke="#3B616C" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Commands became skills</text>
+</g>
+<g class="it has-note" data-i="41"><title>Claude Agent SDK: Version 2.0.0 (September 29, 2025) renamed the Claude Code SDK to the Claude Agent SDK.</title>
+<text class="lbl" x="754" y="802.3" font-size="19" fill="#F6F1E4" stroke="#3B616C" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Claude Agent SDK</text>
+</g>
+<g class="it has-note" data-i="42"><title>The # shortcut: From 0.2.54, starting a message with # added it to memory. Removed in 2.0.70 (December 2025): ask Claude to edit CLAUDE.md instead.</title>
+<text class="lbl" x="952" y="800.7" font-size="19" fill="#F6F1E4" stroke="#3B616C" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">The # shortcut</text>
+</g>
+<g class="it has-note" data-i="43"><title>/vim: Removed in v2.1.92; Vim keys now live in /config under Editor mode.</title>
+<text class="lbl" x="416" y="840.6" font-size="19" fill="#F6F1E4" stroke="#3B616C" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">/vim</text>
+</g>
+<g class="it has-note" data-i="44"><title>npm goes native: Since 2.1.15, npm installs show a deprecation notice; claude install moves you to the native build.</title>
+<text class="lbl" x="536.8" y="844.5" font-size="19" fill="#F6F1E4" stroke="#3B616C" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">npm goes native</text>
+</g>
+<g class="it has-note" data-i="45"><title>&quot;think harder&quot;: In 0.2.44, think, think harder or ultrathink switched on thinking. Today only ultrathink is a keyword; the rest is ordinary prompt text.</title>
+<text class="lbl" x="789" y="845.1" font-size="19" fill="#F6F1E4" stroke="#3B616C" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">&quot;think harder&quot;</text>
+</g>
+<g class="it has-note" data-i="46"><title>claude config: Version 2.0.0 unshipped the claude config command; settings now live in settings.json and /config.</title>
+<text class="lbl" x="1094" y="840.7" font-size="19" fill="#F6F1E4" stroke="#3B616C" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">claude config</text>
+</g>
+<g class="it has-note" data-i="47"><title>HTML comments vanish: Block-level &lt;!-- comments --&gt; in CLAUDE.md are stripped before Claude sees them: notes for humans that cost no tokens.</title>
+<text class="lbl" x="498" y="933.2" font-size="19" fill="#F6F1E4" stroke="#25404A" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">HTML comments vanish</text>
+</g>
+<g class="it has-note" data-i="48"><title>Lazy CLAUDE.md: CLAUDE.md files in subfolders load only once Claude reads or edits a file in that folder.</title>
+<text class="lbl" x="752" y="936.3" font-size="19" fill="#F6F1E4" stroke="#25404A" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Lazy CLAUDE.md</text>
+</g>
+<g class="it has-note" data-i="49"><title>Rewind skips Bash: /rewind restores what Claude's file-editing tools changed; a file only touched by Bash commands stays as it is.</title>
+<text class="lbl" x="1016" y="937.5" font-size="19" fill="#F6F1E4" stroke="#25404A" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Rewind skips Bash</text>
+</g>
+<g class="it has-note" data-i="50"><title>New model, cold cache: Each model has its own prompt cache, so switching models re-processes the whole conversation uncached.</title>
+<text class="lbl" x="292" y="980" font-size="19" fill="#F6F1E4" stroke="#25404A" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">New model, cold cache</text>
+</g>
+<g class="it has-note" data-i="51"><title>--bare: Skips hooks, plugins, MCP servers, auto memory and CLAUDE.md discovery so scripted calls start faster; sets CLAUDE_CODE_SIMPLE=1.</title>
+<text class="lbl" x="725" y="974.1" font-size="19" fill="#F6F1E4" stroke="#25404A" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">--bare</text>
+</g>
+<g class="it has-note" data-i="52"><title>Explore skips CLAUDE.md: The built-in Explore and Plan subagents start without your CLAUDE.md files, to keep research fast and cheap.</title>
+<text class="lbl" x="966" y="977.6" font-size="19" fill="#F6F1E4" stroke="#25404A" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Explore skips CLAUDE.md</text>
+</g>
+<g class="it has-note" data-i="53"><title>Transcripts are JSONL: Each session is a JSONL file under ~/.claude/projects, swept after 30 days by default and not encrypted at rest.</title>
+<text class="lbl" x="329.9" y="1018.3" font-size="19" fill="#F6F1E4" stroke="#25404A" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Transcripts are JSONL</text>
+</g>
+<g class="it has-note" data-i="54"><title>--help is incomplete: claude --help does not list every flag; --max-turns, for one, is documented but missing from it.</title>
+<text class="lbl" x="635.6" y="1021.4" font-size="19" fill="#F6F1E4" stroke="#25404A" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">--help is incomplete</text>
+</g>
+<g class="it has-note" data-i="55"><title>Repos can't pick auto: A defaultMode of auto or bypassPermissions has no effect in project or local settings; it has to go in ~/.claude/settings.json.</title>
+<text class="lbl" x="918" y="1016.7" font-size="19" fill="#F6F1E4" stroke="#25404A" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Repos can't pick auto</text>
+</g>
+<g class="it has-note" data-i="56"><title>/radio: Opens Claude FM, a lo-fi radio stream, in your browser; with no browser it prints the stream URL.</title>
+<text class="lbl" x="292" y="1110.3" font-size="19" fill="#F6F1E4" stroke="#15252D" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">/radio</text>
+</g>
+<g class="it has-note" data-i="57"><title>/stickers: A built-in command that checks whether Claude Code stickers are available.</title>
+<text class="lbl" x="384" y="1109.7" font-size="19" fill="#F6F1E4" stroke="#15252D" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">/stickers</text>
+</g>
+<g class="it has-note" data-i="58"><title>Invisible characters: Zero-width spaces, bidi controls and Unicode tag characters are stripped from prompts, so pasted text can't hide instructions you never saw.</title>
+<text class="lbl" x="494" y="1109.6" font-size="19" fill="#F6F1E4" stroke="#15252D" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Invisible characters</text>
+</g>
+<g class="it has-note" data-i="59"><title>find is bfs, grep is ugrep: On macOS, Linux and WSL there are no Glob or Grep tools by default; find and grep in Claude's shell are embedded bfs and ugrep.</title>
+<text class="lbl" x="731.6" y="1108.6" font-size="19" fill="#F6F1E4" stroke="#15252D" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">find is bfs, grep is ugrep</text>
+</g>
+<g class="it has-note" data-i="60"><title>Rewind past /clear: After /clear, the rewind menu offers &quot;/resume &lt;id&gt; (previous session)&quot; to bring the cleared conversation back, until you exit.</title>
+<text class="lbl" x="994.1" y="1112.8" font-size="19" fill="#F6F1E4" stroke="#15252D" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Rewind past /clear</text>
+</g>
+<g class="it has-note" data-i="61"><title>context: fork doesn't fork: Despite the name, a skill with context: fork runs in a new subagent that never sees your conversation.</title>
+<text class="lbl" x="268" y="1151.7" font-size="19" fill="#F6F1E4" stroke="#15252D" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">context: fork doesn't fork</text>
+</g>
+<g class="it has-note" data-i="62"><title>/goal is a Stop hook: /goal is a built-in shortcut for a session-scoped, prompt-based Stop hook. Any Stop hook that blocks 8 times in a row with no tool call in between gets overridden.</title>
+<text class="lbl" x="532" y="1152.1" font-size="19" fill="#F6F1E4" stroke="#15252D" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">/goal is a Stop hook</text>
+</g>
+<g class="it has-note" data-i="63"><title>/heapdump: A hidden command that writes a heap snapshot. The .heapsnapshot holds your conversation and credentials, so share only the diagnostics file.</title>
+<text class="lbl" x="890.6" y="1151" font-size="19" fill="#F6F1E4" stroke="#15252D" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">/heapdump</text>
+</g>
+<g class="it has-note" data-i="64"><title>spinnerVerbs: The spinner's &quot;Accomplishing&quot;, &quot;Architecting&quot;, &quot;Baking&quot;... come from a list you can extend or replace in settings.</title>
+<text class="lbl" x="1054.4" y="1154" font-size="19" fill="#F6F1E4" stroke="#15252D" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">spinnerVerbs</text>
+</g>
+</g>
+<text x="48" y="89.4" font-family='Georgia, "Times New Roman", "Songti SC", STSong, "Noto Serif CJK SC", "Noto Serif SC", serif' font-size="46" font-weight="800" fill="#2A2520" letter-spacing="-0.4">The Claude Code Iceberg</text>
+<text x="48" y="121.7" font-size="19" fill="#6F6553">From the commands every user types to the corners almost nobody has found</text>
+<text x="48" y="1222.9" font-size="13" fill="#B8B19F">Unofficial fan chart, not made or endorsed by Anthropic. Facts checked against claude --help (v2.1.335) and code.claude.com/docs on 2026-12-03.</text>
+<text x="1232" y="1222.9" font-size="13" fill="#B8B19F" text-anchor="end">made with iceberg-anything</text>
+</svg>

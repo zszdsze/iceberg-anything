@@ -1,0 +1,23 @@
+name: Request an iceberg
+description: Suggest a topic for the gallery. Good ones get made and added to the examples.
+title: "[Iceberg] "
+labels: ["iceberg request"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: What should become an iceberg?
+      placeholder: The Python iceberg / the Kubernetes iceberg / the history of the internet
+    validations:
+      required: true
+  - type: textarea
+    id: items
+    attributes:
+      label: Deep cuts you know about (optional)
+      description: Obscure, true things that belong near the bottom. Sources welcome.
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language of the labels
+      options: [English, 中文, Other]

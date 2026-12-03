@@ -1,0 +1,14 @@
+{
+  "name": "iceberg-anything",
+  "description": "Turn anything into an iceberg chart: from what everyone knows to what almost nobody does.",
+  "owner": { "name": "zszdsze", "url": "https://github.com/zszdsze" },
+  "plugins": [
+    {
+      "name": "iceberg",
+      "source": "./",
+      "description": "Turn anything into an iceberg chart. The agent researches and sorts the facts by how few people know them and writes a short .iceberg file; a bundled zero-dependency renderer draws SVG, interactive HTML and PNG.",
+      "version": "0.1.0",
+      "category": "visualization"
+    }
+  ]
+}

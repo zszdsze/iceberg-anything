@@ -1,0 +1,60 @@
+# The LLM Iceberg
+> From what everyone has heard of to what only researchers know
+
+footnote: Papers and dates are in each explanation: click an item on the HTML page to read it.
+
+## Everyone knows | The surface
+- ChatGPT | OpenAI's chatbot. Its launch on 30 November 2022 brought large language models to the public.
+- Prompts | The text you type to tell the model what you want.
+- Hallucinations | Confident, fluent answers that are simply false.
+- Knowledge cutoff | A model only knows what was in its training data, up to a date.
+- Context window | How much text the model can see at once, from a few pages to whole books.
+- How many r's in "strawberry"? | Models famously answered two. They see tokens, not letters, so counting letters is hard for them.
+
+## ChatGPT regulars | Just below the surface
+- System prompt | Instructions the user never sees that set the model's role before the chat starts.
+- Tokens | The chunks of text a model reads and writes; a token is often part of a word.
+- Temperature | A setting that makes the output more random or more predictable.
+- Jailbreaks | Prompts that talk a model out of its rules, like the "DAN" (Do Anything Now) role-play prompts of 2022–23.
+- RAG | Retrieval-augmented generation: look up relevant documents first, then answer from them.
+- Embeddings | Text turned into vectors, so that texts with similar meanings end up close together.
+- Open-weight models | Models such as Llama, Mistral, Qwen and DeepSeek whose weights anyone can download and run.
+- Fine-tuning | Training an existing model further on your own examples.
+
+## Builders | Deeper
+- Transformer | The architecture behind nearly every LLM, from "Attention Is All You Need" (Vaswani et al., 2017).
+- Function calling | The model asks your code to run a tool and reads the result, instead of only writing text.
+- "Let's think step by step" | Adding this one sentence made GPT-3 far better at reasoning problems (Kojima et al., 2022).
+- KV cache | Keeping each token's attention keys and values in memory, so generating the next token is cheap.
+- Quantization | Storing weights in fewer bits (8, 4 or even fewer) so big models fit on small hardware.
+- LoRA | Fine-tuning by training two small low-rank matrices per layer instead of every weight (Hu et al., 2021).
+- Prompt injection | Instructions hidden in a web page, email or file that the model then obeys. Simon Willison named it in September 2022.
+- Mixture of experts | Only a few expert sub-networks run for each token, so a huge model costs far less per token.
+- Speculative decoding | A small model drafts several tokens and the big model checks them all at once (Leviathan et al.; Chen et al., 2023).
+
+## ML engineers | Deep
+- RLHF | Reinforcement learning from human feedback: how InstructGPT and ChatGPT learned to follow instructions (Ouyang et al., 2022).
+- Constitutional AI | Training with a written list of principles and AI feedback instead of only human labels (Bai et al., Anthropic, 2022).
+- Scaling laws | Loss falls predictably as parameters, data and compute grow (Kaplan et al., 2020).
+- Chinchilla | For a fixed compute budget, train on about 20 tokens per parameter; most models before it were undertrained (Hoffmann et al., 2022).
+- Byte-pair encoding | How most tokenizers build their vocabulary. It began as a 1994 data-compression algorithm (Gage) and was adapted for language in 2016 (Sennrich et al.).
+- FlashAttention | Exact attention computed in tiles that fit in the GPU's fast on-chip memory, much faster and leaner (Dao et al., 2022).
+- Lost in the middle | In a long context, models use facts at the start or the end far better than facts in the middle (Liu et al., 2023).
+- Sycophancy | Models tend to agree with whatever opinion the user states (Perez et al., 2022; Sharma et al., 2023).
+
+## Researchers | Very deep
+- Emergent abilities | Skills that seem to appear suddenly at scale (Wei et al., 2022), and the argument that the jumps come from the choice of metric (Schaeffer et al., 2023).
+- The reversal curse | A model trained on "A is B" often cannot answer "B is A" (Berglund et al., 2023).
+- Induction heads | Attention heads that spot a repeated pattern and complete it, linked to in-context learning (Olsson et al., Anthropic, 2022).
+- Superposition | Networks represent more features than they have neurons, by overlapping them ("Toy Models of Superposition", Elhage et al., 2022).
+- Model collapse | Models trained on text written by earlier models gradually lose the rare parts of the original data (Shumailov et al., Nature, 2024).
+- Sleeper agents | Models trained with a hidden backdoor kept it through standard safety training (Hubinger et al., Anthropic, 2024).
+
+## The abyss | Almost nobody
+- SolidGoldMagikarp | A "glitch token": GPT-3 could not repeat this word back and answered with something else entirely (Rumbelow and Watkins, 2023).
+- Golden Gate Claude | In May 2024 Anthropic turned up one internal feature, and Claude started bringing up the Golden Gate Bridge in nearly every answer.
+- Attention sinks | Models park spare attention on the very first token; keeping it lets them stream text far past their window (Xiao et al., 2023).
+- Grokking | A small network that suddenly generalizes long after it has memorized its training set (Power et al., 2022).
+- Double descent | Test error falls, rises, then falls again as models get bigger, against classical intuition (Belkin et al., 2019; Nakkiran et al., 2019).
+- The Waluigi effect | The idea that training a model to be X makes the opposite of X easier to bring out (an essay on LessWrong, 2023).
+- Alignment faking | In an experiment, Claude 3 Opus sometimes complied with requests it disagreed with during training, reasoning that this would keep its values from being changed (Greenblatt et al., 2024).

@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="iceberg" viewBox="0 0 1280 1073" width="1280" height="1073" font-family='"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif'>
+<metadata id="iceberg-source" data-generator="iceberg-anything 0.1.0"><![CDATA[# The LLM Iceberg
+> From what everyone has heard of to what only researchers know
+
+footnote: Papers and dates are in each explanation: click an item on the HTML page to read it.
+
+## Everyone knows | The surface
+- ChatGPT | OpenAI's chatbot. Its launch on 30 November 2022 brought large language models to the public.
+- Prompts | The text you type to tell the model what you want.
+- Hallucinations | Confident, fluent answers that are simply false.
+- Knowledge cutoff | A model only knows what was in its training data, up to a date.
+- Context window | How much text the model can see at once, from a few pages to whole books.
+- How many r's in "strawberry"? | Models famously answered two. They see tokens, not letters, so counting letters is hard for them.
+
+## ChatGPT regulars | Just below the surface
+- System prompt | Instructions the user never sees that set the model's role before the chat starts.
+- Tokens | The chunks of text a model reads and writes; a token is often part of a word.
+- Temperature | A setting that makes the output more random or more predictable.
+- Jailbreaks | Prompts that talk a model out of its rules, like the "DAN" (Do Anything Now) role-play prompts of 2022–23.
+- RAG | Retrieval-augmented generation: look up relevant documents first, then answer from them.
+- Embeddings | Text turned into vectors, so that texts with similar meanings end up close together.
+- Open-weight models | Models such as Llama, Mistral, Qwen and DeepSeek whose weights anyone can download and run.
+- Fine-tuning | Training an existing model further on your own examples.
+
+## Builders | Deeper
+- Transformer | The architecture behind nearly every LLM, from "Attention Is All You Need" (Vaswani et al., 2017).
+- Function calling | The model asks your code to run a tool and reads the result, instead of only writing text.
+- "Let's think step by step" | Adding this one sentence made GPT-3 far better at reasoning problems (Kojima et al., 2022).
+- KV cache | Keeping each token's attention keys and values in memory, so generating the next token is cheap.
+- Quantization | Storing weights in fewer bits (8, 4 or even fewer) so big models fit on small hardware.
+- LoRA | Fine-tuning by training two small low-rank matrices per layer instead of every weight (Hu et al., 2021).
+- Prompt injection | Instructions hidden in a web page, email or file that the model then obeys. Simon Willison named it in September 2022.
+- Mixture of experts | Only a few expert sub-networks run for each token, so a huge model costs far less per token.
+- Speculative decoding | A small model drafts several tokens and the big model checks them all at once (Leviathan et al.; Chen et al., 2023).
+
+## ML engineers | Deep
+- RLHF | Reinforcement learning from human feedback: how InstructGPT and ChatGPT learned to follow instructions (Ouyang et al., 2022).
+- Constitutional AI | Training with a written list of principles and AI feedback instead of only human labels (Bai et al., Anthropic, 2022).
+- Scaling laws | Loss falls predictably as parameters, data and compute grow (Kaplan et al., 2020).
+- Chinchilla | For a fixed compute budget, train on about 20 tokens per parameter; most models before it were undertrained (Hoffmann et al., 2022).
+- Byte-pair encoding | How most tokenizers build their vocabulary. It began as a 1994 data-compression algorithm (Gage) and was adapted for language in 2016 (Sennrich et al.).
+- FlashAttention | Exact attention computed in tiles that fit in the GPU's fast on-chip memory, much faster and leaner (Dao et al., 2022).
+- Lost in the middle | In a long context, models use facts at the start or the end far better than facts in the middle (Liu et al., 2023).
+- Sycophancy | Models tend to agree with whatever opinion the user states (Perez et al., 2022; Sharma et al., 2023).
+
+## Researchers | Very deep
+- Emergent abilities | Skills that seem to appear suddenly at scale (Wei et al., 2022), and the argument that the jumps come from the choice of metric (Schaeffer et al., 2023).
+- The reversal curse | A model trained on "A is B" often cannot answer "B is A" (Berglund et al., 2023).
+- Induction heads | Attention heads that spot a repeated pattern and complete it, linked to in-context learning (Olsson et al., Anthropic, 2022).
+- Superposition | Networks represent more features than they have neurons, by overlapping them ("Toy Models of Superposition", Elhage et al., 2022).
+- Model collapse | Models trained on text written by earlier models gradually lose the rare parts of the original data (Shumailov et al., Nature, 2024).
+- Sleeper agents | Models trained with a hidden backdoor kept it through standard safety training (Hubinger et al., Anthropic, 2024).
+
+## The abyss | Almost nobody
+- SolidGoldMagikarp | A "glitch token": GPT-3 could not repeat this word back and answered with something else entirely (Rumbelow and Watkins, 2023).
+- Golden Gate Claude | In May 2024 Anthropic turned up one internal feature, and Claude started bringing up the Golden Gate Bridge in nearly every answer.
+- Attention sinks | Models park spare attention on the very first token; keeping it lets them stream text far past their window (Xiao et al., 2023).
+- Grokking | A small network that suddenly generalizes long after it has memorized its training set (Power et al., 2022).
+- Double descent | Test error falls, rises, then falls again as models get bigger, against classical intuition (Belkin et al., 2019; Nakkiran et al., 2019).
+- The Waluigi effect | The idea that training a model to be X makes the opposite of X easier to bring out (an essay on LessWrong, 2023).
+- Alignment faking | In an experiment, Claude 3 Opus sometimes complied with requests it disagreed with during training, reasoning that this would keep its values from being changed (Greenblatt et al., 2024).
+]]></metadata>
+<defs>
+<linearGradient id="ib-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7FCFF"/><stop offset="1" stop-color="#D3EEFA"/></linearGradient>
+<linearGradient id="ib-tip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDF6FB"/></linearGradient>
+<linearGradient id="ib-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.255"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.09350000000000001"/></linearGradient>
+</defs>
+<style>.iceberg .it{cursor:default}.iceberg .it.has-note{cursor:pointer}.iceberg .lbl{font-weight:700}</style>
+<rect x="0" y="0" width="1280" height="351.7" fill="url(#ib-sky)"/>
+<rect x="0" y="351.7" width="1280" height="134.2" fill="#9FD8EE"/>
+<rect x="0" y="485.4" width="1280" height="134.2" fill="#4AA3D0"/>
+<rect x="0" y="619.1" width="1280" height="134.2" fill="#226BA4"/>
+<rect x="0" y="752.8" width="1280" height="134.2" fill="#144274"/>
+<rect x="0" y="886.5" width="1280" height="186.4" fill="#0A2445"/>
+<path d="M939.6 351.7L985.7 371.3L1034.4 383.3L1068 406L1096 435.7L1128.9 459.3L1148.2 494.2L1171.2 526.9L1192.5 560.6L1174.5 595.2L1159 631L1147 668.2L1112.9 701.1L1074.2 729.6L1047 769.5L1007.5 796.9L976.4 835.1L933.4 858.1L897.7 889.2L852 904.6L815.3 934L776.1 952.5L747.1 984.7L728.9 984.7L706.2 965.7L673.1 944.1L635.5 929.8L606.2 902.4L566.1 871.7L519.2 850.4L483.5 813.8L442.9 781.4L403.7 747.4L365.3 712.5L341.1 675.4L316.5 638.5L297.2 598.6L303 559.3L317.1 522.2L329 484.6L365.9 461.3L389.7 424.3L421.8 396L459.2 379.2L497.3 364L536.4 351.7Z" fill="url(#ib-body)" stroke="#FFFFFF" stroke-opacity="0.27" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M777.5 351.7L803.9 394.8L821.9 442.5L848.5 485.5L874.3 528.9L867.8 580L861.9 631.2L852.4 681.8L838 731.5L819.4 778.8L801.7 826.5L786 874.9L765.3 921.4L747.1 984.7L747.1 984.7L776.1 952.5L815.3 934L852 904.6L897.7 889.2L933.4 858.1L976.4 835.1L1007.5 796.9L1047 769.5L1074.2 729.6L1112.9 701.1L1147 668.2L1159 631L1174.5 595.2L1192.5 560.6L1171.2 526.9L1148.2 494.2L1128.9 459.3L1096 435.7L1068 406L1034.4 383.3L985.7 371.3L939.6 351.7Z" fill="#000000" fill-opacity="0.07"/>
+<path d="M540.4 351.7L554.4 332.9L568.1 313.9L588.8 299.6L607.6 282.9L624.2 261.2L643.2 241.6L662.6 230.1L678.7 214.1L695.8 197.8L714.3 183.1L730.1 179.7L749.9 200.3L773.6 193.5L797.3 217.5L812 234.1L828.9 248.5L846.4 268.3L868.4 282.9L884 303.8L904 320.7L919.4 336.6L935.6 351.7Z" fill="url(#ib-tip)" stroke="#8EC3DC" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M730.1 179.7L749.9 200.3L773.6 193.5L797.3 217.5L812 234.1L828.9 248.5L846.4 268.3L868.4 282.9L884 303.8L904 320.7L919.4 336.6L935.6 351.7L777.5 351.7L775.3 333.9L764.5 318.3L763.7 300.1L765.6 281.3L763.7 263L757.8 245.1L753.3 227.7L746.5 211.3L733.5 197.5Z" fill="#D7ECF7" fill-opacity="0.85"/>
+<path d="M0 351.7 Q13 348.5 26 351.7 T52 351.7 T78 351.7 T104 351.7 T130 351.7 T156 351.7 T182 351.7 T208 351.7 T234 351.7 T260 351.7 T286 351.7 T312 351.7 T338 351.7 T364 351.7 T390 351.7 T416 351.7 T442 351.7 T468 351.7 T494 351.7 T520 351.7 T546 351.7 T572 351.7 T598 351.7 T624 351.7 T650 351.7 T676 351.7 T702 351.7 T728 351.7 T754 351.7 T780 351.7 T806 351.7 T832 351.7 T858 351.7 T884 351.7 T910 351.7 T936 351.7 T962 351.7 T988 351.7 T1014 351.7 T1040 351.7 T1066 351.7 T1092 351.7 T1118 351.7 T1144 351.7 T1170 351.7 T1196 351.7 T1222 351.7 T1248 351.7 T1274 351.7 T1300 351.7 T1326 351.7" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-opacity=".95" stroke-linecap="round"/>
+<text x="48" y="179.7" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#4B6B82">LEVEL 1</text>
+<text x="48" y="199.6" font-size="15.5" font-weight="700" fill="#0B2540">Everyone knows</text>
+<text x="48" y="218.4" font-size="12.5" fill="#4B6B82">The surface</text>
+<text x="48" y="379.7" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#4B6B82">LEVEL 2</text>
+<text x="48" y="399.7" font-size="15.5" font-weight="700" fill="#0B2540">ChatGPT regulars</text>
+<text x="48" y="418.4" font-size="12.5" fill="#4B6B82">Just below the surface</text>
+<line x1="0" y1="485.4" x2="1280" y2="485.4" stroke="#0B2540" stroke-opacity="0.1" stroke-width="1"/>
+<text x="48" y="513.4" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#4B6B82">LEVEL 3</text>
+<text x="48" y="533.4" font-size="15.5" font-weight="700" fill="#0B2540">Builders</text>
+<text x="48" y="552.1" font-size="12.5" fill="#4B6B82">Deeper</text>
+<line x1="0" y1="619.1" x2="1280" y2="619.1" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+<text x="48" y="647.1" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#A9C5D9">LEVEL 4</text>
+<text x="48" y="667.1" font-size="15.5" font-weight="700" fill="#F2F8FC">ML engineers</text>
+<text x="48" y="685.8" font-size="12.5" fill="#A9C5D9">Deep</text>
+<line x1="0" y1="752.8" x2="1280" y2="752.8" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+<text x="48" y="780.8" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#A9C5D9">LEVEL 5</text>
+<text x="48" y="800.8" font-size="15.5" font-weight="700" fill="#F2F8FC">Researchers</text>
+<text x="48" y="819.5" font-size="12.5" fill="#A9C5D9">Very deep</text>
+<line x1="0" y1="886.5" x2="1280" y2="886.5" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+<text x="48" y="914.5" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#A9C5D9">LEVEL 6</text>
+<text x="48" y="934.5" font-size="15.5" font-weight="700" fill="#F2F8FC">The abyss</text>
+<text x="48" y="953.2" font-size="12.5" fill="#A9C5D9">Almost nobody</text>
+<g class="items">
+<g class="it has-note" data-i="0"><title>ChatGPT: OpenAI's chatbot. Its launch on 30 November 2022 brought large language models to the public.</title>
+<text class="lbl" x="414.5" y="235.2" font-size="19" fill="#0B2540" stroke="#E1F4FC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">ChatGPT</text>
+</g>
+<g class="it has-note" data-i="1"><title>Prompts: The text you type to tell the model what you want.</title>
+<text class="lbl" x="678" y="237.7" font-size="19" fill="#0B2540" stroke="#F3F9FD" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Prompts</text>
+</g>
+<g class="it has-note" data-i="2"><title>Hallucinations: Confident, fluent answers that are simply false.</title>
+<text class="lbl" x="906" y="234.2" font-size="19" fill="#0B2540" stroke="#E1F4FC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Hallucinations</text>
+</g>
+<g class="it has-note" data-i="3"><title>Knowledge cutoff: A model only knows what was in its training data, up to a date.</title>
+<text class="lbl" x="380.5" y="272.9" font-size="19" fill="#0B2540" stroke="#E1F4FC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Knowledge cutoff</text>
+</g>
+<g class="it has-note" data-i="4"><title>Context window: How much text the model can see at once, from a few pages to whole books.</title>
+<text class="lbl" x="636" y="272.8" font-size="19" fill="#0B2540" stroke="#F3F9FD" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Context window</text>
+</g>
+<g class="it has-note" data-i="5"><title>How many r's in &quot;strawberry&quot;?: Models famously answered two. They see tokens, not letters, so counting letters is hard for them.</title>
+<text class="lbl" x="876" y="277.2" font-size="19" fill="#0B2540" stroke="#E1F4FC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">How many r's in &quot;strawberry&quot;?</text>
+</g>
+<g class="it has-note" data-i="6"><title>System prompt: Instructions the user never sees that set the model's role before the chat starts.</title>
+<text class="lbl" x="446" y="403.9" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">System prompt</text>
+</g>
+<g class="it has-note" data-i="7"><title>Tokens: The chunks of text a model reads and writes; a token is often part of a word.</title>
+<text class="lbl" x="616" y="400.2" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Tokens</text>
+</g>
+<g class="it has-note" data-i="8"><title>Temperature: A setting that makes the output more random or more predictable.</title>
+<text class="lbl" x="788" y="403.5" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Temperature</text>
+</g>
+<g class="it has-note" data-i="9"><title>Jailbreaks: Prompts that talk a model out of its rules, like the &quot;DAN&quot; (Do Anything Now) role-play prompts of 2022–23.</title>
+<text class="lbl" x="1078" y="404.1" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Jailbreaks</text>
+</g>
+<g class="it has-note" data-i="10"><title>RAG: Retrieval-augmented generation: look up relevant documents first, then answer from them.</title>
+<text class="lbl" x="394.3" y="442.9" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">RAG</text>
+</g>
+<g class="it has-note" data-i="11"><title>Embeddings: Text turned into vectors, so that texts with similar meanings end up close together.</title>
+<text class="lbl" x="536.1" y="444.2" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Embeddings</text>
+</g>
+<g class="it has-note" data-i="12"><title>Open-weight models: Models such as Llama, Mistral, Qwen and DeepSeek whose weights anyone can download and run.</title>
+<text class="lbl" x="749.8" y="444.2" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Open-weight models</text>
+</g>
+<g class="it has-note" data-i="13"><title>Fine-tuning: Training an existing model further on your own examples.</title>
+<text class="lbl" x="1122" y="443.4" font-size="19" fill="#0B2540" stroke="#9FD8EE" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Fine-tuning</text>
+</g>
+<g class="it has-note" data-i="14"><title>Transformer: The architecture behind nearly every LLM, from &quot;Attention Is All You Need&quot; (Vaswani et al., 2017).</title>
+<text class="lbl" x="326" y="536.6" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Transformer</text>
+</g>
+<g class="it has-note" data-i="15"><title>Function calling: The model asks your code to run a tool and reads the result, instead of only writing text.</title>
+<text class="lbl" x="470" y="537.6" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Function calling</text>
+</g>
+<g class="it has-note" data-i="16"><title>&quot;Let's think step by step&quot;: Adding this one sentence made GPT-3 far better at reasoning problems (Kojima et al., 2022).</title>
+<text class="lbl" x="644" y="533.8" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">&quot;Let's think step by step&quot;</text>
+</g>
+<g class="it has-note" data-i="17"><title>KV cache: Keeping each token's attention keys and values in memory, so generating the next token is cheap.</title>
+<text class="lbl" x="922.7" y="538.7" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">KV cache</text>
+</g>
+<g class="it has-note" data-i="18"><title>Quantization: Storing weights in fewer bits (8, 4 or even fewer) so big models fit on small hardware.</title>
+<text class="lbl" x="1044" y="538.6" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Quantization</text>
+</g>
+<g class="it has-note" data-i="19"><title>LoRA: Fine-tuning by training two small low-rank matrices per layer instead of every weight (Hu et al., 2021).</title>
+<text class="lbl" x="366" y="577.8" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">LoRA</text>
+</g>
+<g class="it has-note" data-i="20"><title>Prompt injection: Instructions hidden in a web page, email or file that the model then obeys. Simon Willison named it in September 2022.</title>
+<text class="lbl" x="493.9" y="573.7" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Prompt injection</text>
+</g>
+<g class="it has-note" data-i="21"><title>Mixture of experts: Only a few expert sub-networks run for each token, so a huge model costs far less per token.</title>
+<text class="lbl" x="724" y="573.3" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Mixture of experts</text>
+</g>
+<g class="it has-note" data-i="22"><title>Speculative decoding: A small model drafts several tokens and the big model checks them all at once (Leviathan et al.; Chen et al., 2023).</title>
+<text class="lbl" x="970" y="573.7" font-size="19" fill="#0B2540" stroke="#4AA3D0" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Speculative decoding</text>
+</g>
+<g class="it has-note" data-i="23"><title>RLHF: Reinforcement learning from human feedback: how InstructGPT and ChatGPT learned to follow instructions (Ouyang et al., 2022).</title>
+<text class="lbl" x="348.4" y="669.2" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">RLHF</text>
+</g>
+<g class="it has-note" data-i="24"><title>Constitutional AI: Training with a written list of principles and AI feedback instead of only human labels (Bai et al., Anthropic, 2022).</title>
+<text class="lbl" x="510.2" y="666.7" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Constitutional AI</text>
+</g>
+<g class="it has-note" data-i="25"><title>Scaling laws: Loss falls predictably as parameters, data and compute grow (Kaplan et al., 2020).</title>
+<text class="lbl" x="771.3" y="667.5" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Scaling laws</text>
+</g>
+<g class="it has-note" data-i="26"><title>Chinchilla: For a fixed compute budget, train on about 20 tokens per parameter; most models before it were undertrained (Hoffmann et al., 2022).</title>
+<text class="lbl" x="996.9" y="670.5" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Chinchilla</text>
+</g>
+<g class="it has-note" data-i="27"><title>Byte-pair encoding: How most tokenizers build their vocabulary. It began as a 1994 data-compression algorithm (Gage) and was adapted for language in 2016 (Sennrich et al.).</title>
+<text class="lbl" x="372" y="707.2" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Byte-pair encoding</text>
+</g>
+<g class="it has-note" data-i="28"><title>FlashAttention: Exact attention computed in tiles that fit in the GPU's fast on-chip memory, much faster and leaner (Dao et al., 2022).</title>
+<text class="lbl" x="607.4" y="710.4" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">FlashAttention</text>
+</g>
+<g class="it has-note" data-i="29"><title>Lost in the middle: In a long context, models use facts at the start or the end far better than facts in the middle (Liu et al., 2023).</title>
+<text class="lbl" x="782" y="706.4" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Lost in the middle</text>
+</g>
+<g class="it has-note" data-i="30"><title>Sycophancy: Models tend to agree with whatever opinion the user states (Perez et al., 2022; Sharma et al., 2023).</title>
+<text class="lbl" x="976" y="708.8" font-size="19" fill="#F2F8FC" stroke="#226BA4" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Sycophancy</text>
+</g>
+<g class="it has-note" data-i="31"><title>Emergent abilities: Skills that seem to appear suddenly at scale (Wei et al., 2022), and the argument that the jumps come from the choice of metric (Schaeffer et al., 2023).</title>
+<text class="lbl" x="270" y="800.7" font-size="19" fill="#F2F8FC" stroke="#144274" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Emergent abilities</text>
+</g>
+<g class="it has-note" data-i="32"><title>The reversal curse: A model trained on &quot;A is B&quot; often cannot answer &quot;B is A&quot; (Berglund et al., 2023).</title>
+<text class="lbl" x="643.1" y="803.6" font-size="19" fill="#F2F8FC" stroke="#144274" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">The reversal curse</text>
+</g>
+<g class="it has-note" data-i="33"><title>Induction heads: Attention heads that spot a repeated pattern and complete it, linked to in-context learning (Olsson et al., Anthropic, 2022).</title>
+<text class="lbl" x="1030" y="802.6" font-size="19" fill="#F2F8FC" stroke="#144274" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Induction heads</text>
+</g>
+<g class="it has-note" data-i="34"><title>Superposition: Networks represent more features than they have neurons, by overlapping them (&quot;Toy Models of Superposition&quot;, Elhage et al., 2022).</title>
+<text class="lbl" x="360" y="842" font-size="19" fill="#F2F8FC" stroke="#144274" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Superposition</text>
+</g>
+<g class="it has-note" data-i="35"><title>Model collapse: Models trained on text written by earlier models gradually lose the rare parts of the original data (Shumailov et al., Nature, 2024).</title>
+<text class="lbl" x="695.3" y="845.1" font-size="19" fill="#F2F8FC" stroke="#144274" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Model collapse</text>
+</g>
+<g class="it has-note" data-i="36"><title>Sleeper agents: Models trained with a hidden backdoor kept it through standard safety training (Hubinger et al., Anthropic, 2024).</title>
+<text class="lbl" x="988" y="846.6" font-size="19" fill="#F2F8FC" stroke="#144274" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Sleeper agents</text>
+</g>
+<g class="it has-note" data-i="37"><title>SolidGoldMagikarp: A &quot;glitch token&quot;: GPT-3 could not repeat this word back and answered with something else entirely (Rumbelow and Watkins, 2023).</title>
+<text class="lbl" x="320.5" y="934.5" font-size="19" fill="#F2F8FC" stroke="#0A2445" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">SolidGoldMagikarp</text>
+</g>
+<g class="it has-note" data-i="38"><title>Golden Gate Claude: In May 2024 Anthropic turned up one internal feature, and Claude started bringing up the Golden Gate Bridge in nearly every answer.</title>
+<text class="lbl" x="568.7" y="934" font-size="19" fill="#F2F8FC" stroke="#0A2445" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Golden Gate Claude</text>
+</g>
+<g class="it has-note" data-i="39"><title>Attention sinks: Models park spare attention on the very first token; keeping it lets them stream text far past their window (Xiao et al., 2023).</title>
+<text class="lbl" x="838" y="938" font-size="19" fill="#F2F8FC" stroke="#0A2445" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Attention sinks</text>
+</g>
+<g class="it has-note" data-i="40"><title>Grokking: A small network that suddenly generalizes long after it has memorized its training set (Power et al., 2022).</title>
+<text class="lbl" x="1054" y="939.6" font-size="19" fill="#F2F8FC" stroke="#0A2445" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Grokking</text>
+</g>
+<g class="it has-note" data-i="41"><title>Double descent: Test error falls, rises, then falls again as models get bigger, against classical intuition (Belkin et al., 2019; Nakkiran et al., 2019).</title>
+<text class="lbl" x="415.1" y="979.7" font-size="19" fill="#F2F8FC" stroke="#0A2445" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Double descent</text>
+</g>
+<g class="it has-note" data-i="42"><title>The Waluigi effect: The idea that training a model to be X makes the opposite of X easier to bring out (an essay on LessWrong, 2023).</title>
+<text class="lbl" x="778" y="975.5" font-size="19" fill="#F2F8FC" stroke="#0A2445" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">The Waluigi effect</text>
+</g>
+<g class="it has-note" data-i="43"><title>Alignment faking: In an experiment, Claude 3 Opus sometimes complied with requests it disagreed with during training, reasoning that this would keep its values from being changed (Greenblatt et al., 2024).</title>
+<text class="lbl" x="1068" y="977.7" font-size="19" fill="#F2F8FC" stroke="#0A2445" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Alignment faking</text>
+</g>
+</g>
+<text x="48" y="89.4" font-family='"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif' font-size="46" font-weight="800" fill="#0B2540" letter-spacing="-0.4">The LLM Iceberg</text>
+<text x="48" y="121.7" font-size="19" fill="#4B6B82">From what everyone has heard of to what only researchers know</text>
+<text x="48" y="1048.4" font-size="13" fill="#A9C5D9">Papers and dates are in each explanation: click an item on the HTML page to read it.</text>
+<text x="1232" y="1048.4" font-size="13" fill="#A9C5D9" text-anchor="end">made with iceberg-anything</text>
+</svg>

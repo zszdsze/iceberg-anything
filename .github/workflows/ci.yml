@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Unit tests
+        run: node --test test/iceberg.test.mjs
+      - name: Every example renders with zero warnings
+        run: node scripts/build-examples.mjs --check
+      - name: CLI smoke test
+        run: |
+          for kind in ai git; do
+            node skills/iceberg/scripts/iceberg.mjs new $kind > /tmp/$kind.iceberg
+            node skills/iceberg/scripts/iceberg.mjs check /tmp/$kind.iceberg --strict
+            node skills/iceberg/scripts/iceberg.mjs new $kind --lang zh | node skills/iceberg/scripts/iceberg.mjs check - --strict
+          done
+          node skills/iceberg/scripts/iceberg.mjs render /tmp/ai.iceberg -o /tmp/ai.svg
+          node skills/iceberg/scripts/iceberg.mjs render /tmp/ai.iceberg -o /tmp/ai.html
+          test -s /tmp/ai.svg && test -s /tmp/ai.html
+      - name: The HTML page runs in a browser
+        if: matrix.node == 22
+        run: |
+          node skills/iceberg/scripts/iceberg.mjs render examples/claude-code.iceberg -o /tmp/cc.html
+          dom=$(google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=3000 --dump-dom file:///tmp/cc.html)
+          echo "$dom" | grep -q 'data-ready="1"' || { echo "the page script did not finish"; exit 1; }
+          echo "$dom" | grep -q '<section class="list"' || { echo "no list of explanations"; exit 1; }

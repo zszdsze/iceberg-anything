@@ -1,0 +1,17 @@
+# The Python Iceberg
+## Everyone knows
+- print("Hello, world!") | The first line most people write.
+- Indentation matters | Blocks are marked by indentation, not braces.
+- pip install | Installs packages from PyPI.
+## Daily users
+- List comprehensions | [x * 2 for x in items]
+- f-strings | f"{name} is {age}"
+- Virtual environments | One set of packages per project.
+## Power users
+- Decorators | Functions that wrap functions.
+- Generators | Functions that yield values one at a time.
+- The GIL | One thread runs Python bytecode at a time in CPython.
+## The abyss
+- import this | Prints the Zen of Python by Tim Peters.
+- import antigravity | Opens xkcd comic 353 in your browser.
+- from __future__ import braces | SyntaxError: not a chance

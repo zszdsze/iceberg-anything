@@ -1,0 +1,84 @@
+# The Claude Code Iceberg
+> From the commands every user types to the corners almost nobody has found
+
+theme: paper
+footnote: Unofficial fan chart, not made or endorsed by Anthropic. Facts checked against claude --help (v2.1.335) and code.claude.com/docs on 2026-12-03.
+
+## Everyone knows | Day one
+- claude | Type claude in a project folder and it reads your code, edits files and runs commands in an interactive session. | https://code.claude.com/docs/en/overview
+- CLAUDE.md | A Markdown file of project instructions, such as build commands and conventions, that loads into every session. | https://code.claude.com/docs/en/memory
+- /init | Writes a starter CLAUDE.md for the project you are in. | https://code.claude.com/docs/en/commands
+- Plan mode | Claude reads, explores and writes a plan, but does not edit your source until you approve it. | https://code.claude.com/docs/en/permission-modes
+- Shift+Tab | Cycles the permission modes: Manual, accept edits and plan, then bypass and auto where they are available. | https://code.claude.com/docs/en/interactive-mode
+- /clear | Starts a new conversation with empty context. | https://code.claude.com/docs/en/commands
+- Esc | Stops Claude mid-turn so you can redirect it; the work done so far is kept. | https://code.claude.com/docs/en/interactive-mode
+- /compact | Summarizes the conversation so far to free up context; pass instructions to steer the summary. | https://code.claude.com/docs/en/commands
+- @ file mentions | Type @ to autocomplete a path; the file goes into the conversation without waiting for Claude to read it. | https://code.claude.com/docs/en/common-workflows
+- /model | Switches the model. Aliases such as opus and sonnet point at the recommended version, so you never type version numbers. | https://code.claude.com/docs/en/model-config
+
+## Daily users | Muscle memory
+- claude -c | Continues the most recent conversation in this folder; claude -r picks an earlier one by ID or name. | https://code.claude.com/docs/en/sessions
+- Esc Esc | On an empty prompt, double Esc opens the rewind menu: restore code, conversation or both to an earlier prompt. | https://code.claude.com/docs/en/checkpointing
+- ! shell mode | Start a prompt with ! to run a command yourself; its output is added to the session for Claude to respond to. | https://code.claude.com/docs/en/interactive-mode
+- claude -p | Print mode: answer one prompt and exit, for scripts, pipes and CI. | https://code.claude.com/docs/en/headless
+- MCP servers | claude mcp add connects outside tools and data, such as Sentry or Notion, through the Model Context Protocol. | https://code.claude.com/docs/en/mcp
+- Paste a screenshot | Ctrl+V pastes an image from the clipboard into the prompt (Cmd+V in iTerm2, Alt+V on Windows). | https://code.claude.com/docs/en/interactive-mode
+- /context | Draws what fills the context window as a colored grid, with suggestions for what to trim. | https://code.claude.com/docs/en/commands
+- /usage | Session cost, plan usage limits and activity stats; /cost and /stats are aliases. | https://code.claude.com/docs/en/commands
+- Auto mode | A second model, the classifier, reviews actions instead of asking you. Since v2.1.283 it is the starting mode in the terminal wherever it is available. | https://code.claude.com/docs/en/permission-modes
+- ultrathink | Put the word in a prompt and it turns rainbow where it can raise that turn to xhigh effort. | https://code.claude.com/docs/en/model-config
+
+## Power users | Making it yours
+- Skills | A folder with a SKILL.md. Only its name and description sit in context; the body loads when a task needs it or when you type /name. | https://code.claude.com/docs/en/skills
+- Subagents | Helpers with their own context window, prompt and tools, defined in .claude/agents/; they do the noisy work and return a summary. | https://code.claude.com/docs/en/sub-agents
+- Hooks | Commands, HTTP calls, prompts or agents that run at lifecycle events such as PreToolUse or Stop; a command that exits with code 2 blocks the action. | https://code.claude.com/docs/en/hooks
+- Plugins | A directory of skills, agents, hooks and MCP servers that installs as one unit, usually from a marketplace with /plugin. | https://code.claude.com/docs/en/plugins/overview
+- claude -w | Starts the session in its own git worktree under .claude/worktrees/, so parallel sessions don't collide. | https://code.claude.com/docs/en/worktrees
+- Output styles | Change how Claude answers for a whole session: Proactive, Concise, Explanatory, Learning or a style of your own. | https://code.claude.com/docs/en/output-styles
+- Status line | Any script you like: it gets session JSON on stdin, and whatever it prints becomes the bar at the bottom. | https://code.claude.com/docs/en/statusline
+- Auto memory | Claude keeps its own notes in MEMORY.md; the first 200 lines or 25KB load at the start of each session. | https://code.claude.com/docs/en/memory
+- --dangerously-skip-permissions | Bypasses permission prompts (deny rules still apply); the help text recommends it only for sandboxes with no internet access. | https://code.claude.com/docs/en/permission-modes
+- /btw | Ask a side question about the session without adding it to the conversation. | https://code.claude.com/docs/en/interactive-mode
+
+## Config tinkerers | Flags and files
+- .claude/rules/ | Instruction files that can carry a paths: field, so they load only when Claude works on matching files. | https://code.claude.com/docs/en/memory
+- @imports | CLAUDE.md can pull in other files with @path, up to four hops deep; inside backticks, @path stays plain text. | https://code.claude.com/docs/en/memory
+- AGENTS.md | Since v2.1.277 Claude Code reads AGENTS.md as project instructions, so a repo set up for other coding agents works as it is. | https://code.claude.com/docs/en/memory
+- opusplan | A model alias that plans with Opus and switches to Sonnet to carry the plan out. | https://code.claude.com/docs/en/model-config
+- claude mcp serve | Turns Claude Code itself into a stdio MCP server that other apps can connect to. | https://code.claude.com/docs/en/mcp
+- --json-schema | With -p, Claude finishes the task and returns JSON validated against your schema. | https://code.claude.com/docs/en/cli-reference
+- /sandbox | An OS-enforced boundary around shell commands: Seatbelt on macOS, bubblewrap on Linux and WSL2. | https://code.claude.com/docs/en/sandboxing
+- /goal | Set a condition and Claude keeps taking turns until a model judges it met. | https://code.claude.com/docs/en/goal
+- claude agents | One screen to dispatch and watch background sessions that keep running with no terminal attached; claude --bg starts one. | https://code.claude.com/docs/en/agent-view
+
+## Old hands | How it used to be
+- GA in 1.0.0 | Claude Code became generally available on May 22, 2025, together with the Sonnet 4 and Opus 4 models. | https://code.claude.com/docs/en/changelog
+- Commands became skills | Custom slash commands arrived in 0.2.31 as Markdown files in .claude/commands/; they have since been merged into skills, and old files still work. | https://code.claude.com/docs/en/skills
+- Claude Agent SDK | Version 2.0.0 (September 29, 2025) renamed the Claude Code SDK to the Claude Agent SDK. | https://code.claude.com/docs/en/changelog
+- The # shortcut | From 0.2.54, starting a message with # added it to memory. Removed in 2.0.70 (December 2025): ask Claude to edit CLAUDE.md instead. | https://code.claude.com/docs/en/changelog
+- /vim | Removed in v2.1.92; Vim keys now live in /config under Editor mode. | https://code.claude.com/docs/en/commands
+- npm goes native | Since 2.1.15, npm installs show a deprecation notice; claude install moves you to the native build. | https://code.claude.com/docs/en/changelog
+- "think harder" | In 0.2.44, think, think harder or ultrathink switched on thinking. Today only ultrathink is a keyword; the rest is ordinary prompt text. | https://code.claude.com/docs/en/model-config
+- claude config | Version 2.0.0 unshipped the claude config command; settings now live in settings.json and /config. | https://code.claude.com/docs/en/changelog
+
+## Docs divers | The fine print
+- HTML comments vanish | Block-level <!-- comments --> in CLAUDE.md are stripped before Claude sees them: notes for humans that cost no tokens. | https://code.claude.com/docs/en/memory
+- Lazy CLAUDE.md | CLAUDE.md files in subfolders load only once Claude reads or edits a file in that folder. | https://code.claude.com/docs/en/memory
+- Rewind skips Bash | /rewind restores what Claude's file-editing tools changed; a file only touched by Bash commands stays as it is. | https://code.claude.com/docs/en/checkpointing
+- New model, cold cache | Each model has its own prompt cache, so switching models re-processes the whole conversation uncached. | https://code.claude.com/docs/en/prompt-caching
+- --bare | Skips hooks, plugins, MCP servers, auto memory and CLAUDE.md discovery so scripted calls start faster; sets CLAUDE_CODE_SIMPLE=1. | https://code.claude.com/docs/en/cli-reference
+- Explore skips CLAUDE.md | The built-in Explore and Plan subagents start without your CLAUDE.md files, to keep research fast and cheap. | https://code.claude.com/docs/en/sub-agents
+- Transcripts are JSONL | Each session is a JSONL file under ~/.claude/projects, swept after 30 days by default and not encrypted at rest. | https://code.claude.com/docs/en/claude-directory
+- --help is incomplete | claude --help does not list every flag; --max-turns, for one, is documented but missing from it. | https://code.claude.com/docs/en/cli-reference
+- Repos can't pick auto | A defaultMode of auto or bypassPermissions has no effect in project or local settings; it has to go in ~/.claude/settings.json. | https://code.claude.com/docs/en/settings-reference
+
+## Almost nobody | The abyss
+- /radio | Opens Claude FM, a lo-fi radio stream, in your browser; with no browser it prints the stream URL. | https://code.claude.com/docs/en/commands
+- /stickers | A built-in command that checks whether Claude Code stickers are available. | https://code.claude.com/docs/en/commands
+- Invisible characters | Zero-width spaces, bidi controls and Unicode tag characters are stripped from prompts, so pasted text can't hide instructions you never saw. | https://code.claude.com/docs/en/interactive-mode
+- find is bfs, grep is ugrep | On macOS, Linux and WSL there are no Glob or Grep tools by default; find and grep in Claude's shell are embedded bfs and ugrep. | https://code.claude.com/docs/en/tools-reference
+- Rewind past /clear | After /clear, the rewind menu offers "/resume <id> (previous session)" to bring the cleared conversation back, until you exit. | https://code.claude.com/docs/en/checkpointing
+- context: fork doesn't fork | Despite the name, a skill with context: fork runs in a new subagent that never sees your conversation. | https://code.claude.com/docs/en/skills
+- /goal is a Stop hook | /goal is a built-in shortcut for a session-scoped, prompt-based Stop hook. Any Stop hook that blocks 8 times in a row with no tool call in between gets overridden. | https://code.claude.com/docs/en/hooks
+- /heapdump | A hidden command that writes a heap snapshot. The .heapsnapshot holds your conversation and credentials, so share only the diagnostics file. | https://code.claude.com/docs/en/commands
+- spinnerVerbs | The spinner's "Accomplishing", "Architecting", "Baking"... come from a list you can extend or replace in settings. | https://code.claude.com/docs/en/settings-reference

@@ -1,0 +1,10 @@
+{
+  "name": "iceberg",
+  "version": "0.1.0",
+  "description": "Turn anything into an iceberg chart: what everyone knows on the tip, what almost nobody knows in the abyss, drawn as a poster (SVG, interactive HTML where every item explains itself, PNG).",
+  "author": { "name": "zszdsze", "url": "https://github.com/zszdsze" },
+  "homepage": "https://github.com/zszdsze/iceberg-anything",
+  "repository": "https://github.com/zszdsze/iceberg-anything",
+  "license": "MIT",
+  "keywords": ["iceberg", "iceberg-chart", "meme", "infographic", "visualization", "poster", "svg"]
+}
