@@ -27,7 +27,7 @@ jobs:
           mkdir -p _site/examples
           cp -r site/. _site/
           cp skills/iceberg/scripts/iceberg-core.mjs skills/iceberg/scripts/templates.mjs _site/
-          cp examples/*.iceberg examples/*.png _site/examples/
+          cp examples/*.iceberg examples/*.webp _site/examples/
           cp assets/social-preview.png _site/social-preview.png
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

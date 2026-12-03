@@ -1,35 +1,108 @@
 #!/usr/bin/env node
-// Render every examples/*.iceberg to SVG and (when a browser is available) PNG.
+// Render every examples/*.iceberg to SVG, and (when a browser is available) the images the READMEs show.
 //   node scripts/build-examples.mjs          render everything
 //   node scripts/build-examples.mjs --check  only lint; exit 1 on any error or warning (used in CI)
+// The images are lossless WebP: the same pixels as the PNG export, at about a third of the size, so the
+// repository stays small enough to clone quickly when the plugin is installed over a slow connection.
+// The smallest files come from Pillow (python3 -m pip install pillow); without it the browser encodes them.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { compile } from '../skills/iceberg/scripts/iceberg-core.mjs';
 import { findBrowser, svgToPng } from '../skills/iceberg/scripts/png.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const dir = path.join(root, 'examples');
+const assets = path.join(root, 'assets');
 const checkOnly = process.argv.includes('--check');
-// these also get a <name>-explained.png: the iceberg with every explanation printed underneath
+// these also get <name>-explained.webp (every explanation printed underneath) and a 1280×800 preview of it in assets/
 const EXPLAINED = new Set(['llm.iceberg', 'xiyouji.iceberg']);
+// the dark-mode heroes at the top of README.md and README.zh-CN.md
+const NIGHT = { 'llm.iceberg': 'llm-night', 'llm.zh.iceberg': 'llm-zh-night' };
 const browser = checkOnly ? null : findBrowser();
 let failed = 0;
 
+// Re-encode a PNG as lossless WebP: with Pillow at its most thorough setting when it is installed, otherwise in the
+// browser (a canvas at quality 1 encodes losslessly, but the files are about twice as large).
+const PILLOW = 'import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).save(sys.argv[2], "WEBP", lossless=True, quality=100, method=6)';
+let encoder = null;
+function toWebp(png, out) {
+  if (encoder !== 'browser') {
+    const py = spawnSync(process.platform === 'win32' ? 'python' : 'python3', ['-c', PILLOW, png, out], { encoding: 'utf8', timeout: 600_000 });
+    if (py.status === 0 && fs.existsSync(out)) { encoder = 'pillow'; return; }
+    if (encoder === null) console.log('(Pillow not found: the browser encodes the WebP images, which makes them about twice as large)');
+    encoder = 'browser';
+  }
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'iceberg-webp-'));
+  const page = path.join(tmp, 'page.html');
+  fs.writeFileSync(page, `<!doctype html><meta charset="utf-8"><body><script>
+const img = new Image();
+img.onload = () => {
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  c.getContext('2d').drawImage(img, 0, 0);
+  const pre = document.createElement('pre'); pre.id = 'out'; pre.textContent = c.toDataURL('image/webp', 1);
+  document.body.append(pre);
+};
+img.src = 'data:image/png;base64,${fs.readFileSync(png).toString('base64')}';
+</script>`);
+  const r = spawnSync(browser, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions',
+    `--user-data-dir=${path.join(tmp, 'profile')}`, '--virtual-time-budget=20000', '--dump-dom', pathToFileURL(page).href],
+  { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024, timeout: 180_000 });
+  fs.rmSync(tmp, { recursive: true, force: true });
+  const m = /<pre id="out">data:image\/webp;base64,([A-Za-z0-9+/=]+)<\/pre>/.exec(r.stdout || '');
+  if (!m) throw new Error(`the browser could not encode ${path.basename(out)}`);
+  fs.writeFileSync(out, Buffer.from(m[1], 'base64'));
+}
+
+// SVG → PNG in a temporary folder → lossless WebP at out
+function raster(svg, width, height, out, scale = 2) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'iceberg-png-'));
+  const png = path.join(tmp, 'image.png');
+  try {
+    svgToPng(svg, width, height, png, scale);
+    toWebp(png, out);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+
+// The deepest tiers and the start of the explained list, 1280×800, fading out at the bottom.
+function preview(res, out) {
+  const { scene } = res, E = scene.explainBlock;
+  const top = E.y - 333 * scene.k, w = scene.W, h = 800 * scene.k;
+  const bg = scene.theme.water[scene.theme.water.length - 1];
+  const fade = `<defs><linearGradient id="pv-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg}" stop-opacity="0"/><stop offset="1" stop-color="${bg}"/></linearGradient></defs>`
+    + `<rect x="0" y="${top + h - 90 * scene.k}" width="${w}" height="${90 * scene.k + 1}" fill="url(#pv-fade)"/>`;
+  const svg = res.svg.replace(/<metadata[\s\S]*?<\/metadata>/, '')
+    .replace(/viewBox="[^"]*" width="[^"]*" height="[^"]*"/, `viewBox="0 ${top} ${w} ${h}" width="${w}" height="${h}"`)
+    .replace(/<\/svg>\s*$/, `${fade}</svg>`);
+  raster(svg, w, h, out, 1);
+}
+
 for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.iceberg')).sort()) {
-  const res = compile(fs.readFileSync(path.join(dir, f), 'utf8'));
+  const src = fs.readFileSync(path.join(dir, f), 'utf8');
+  const res = compile(src);
   const bad = res.diagnostics.filter((d) => d.level !== 'info');
   for (const d of bad) console.error(`${f}:${d.line ?? ''} ${d.level} ${d.message}`);
   if (bad.length) { failed++; continue; }
   if (checkOnly) { console.log(`ok   ${f}`); continue; }
-  const base = path.join(dir, f.replace(/\.iceberg$/, ''));
+  const name = f.replace(/\.iceberg$/, '');
+  const base = path.join(dir, name);
   fs.writeFileSync(`${base}.svg`, res.svg);
-  if (browser) svgToPng(res.svg, res.scene.W, res.scene.H, `${base}.png`, 2);
-  console.log(`built ${f} → ${path.basename(base)}.svg${browser ? ' + .png' : ''} (${res.scene.W}×${res.scene.H})`);
-  if (browser && EXPLAINED.has(f)) {
-    const ex = compile(fs.readFileSync(path.join(dir, f), 'utf8'), { explain: true });
-    svgToPng(ex.svg, ex.scene.W, ex.scene.H, `${base}-explained.png`, 2);
-    console.log(`      ${f} → ${path.basename(base)}-explained.png (${ex.scene.W}×${ex.scene.H})`);
+  if (!browser) { console.log(`built ${f} → ${name}.svg (no browser found, so no images)`); continue; }
+  raster(res.svg, res.scene.W, res.scene.H, `${base}.webp`);
+  console.log(`built ${f} → ${name}.svg + .webp (${res.scene.W}×${res.scene.H})`);
+  if (EXPLAINED.has(f)) {
+    const ex = compile(src, { explain: true });
+    raster(ex.svg, ex.scene.W, ex.scene.H, `${base}-explained.webp`);
+    preview(ex, path.join(assets, `${name}-explained-preview.webp`));
+    console.log(`      ${f} → ${name}-explained.webp (${ex.scene.W}×${ex.scene.H}) + assets/${name}-explained-preview.webp`);
+  }
+  if (NIGHT[f]) {
+    const night = compile(src, { theme: 'night' });
+    raster(night.svg, night.scene.W, night.scene.H, path.join(assets, `${NIGHT[f]}.webp`));
+    console.log(`      ${f} → assets/${NIGHT[f]}.webp (night theme)`);
   }
 }
 if (failed) { console.error(`${failed} example(s) have problems`); process.exit(1); }

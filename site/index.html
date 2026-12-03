@@ -245,7 +245,7 @@ function buildCards() {
   for (const ex of EXAMPLES) {
     const c = document.createElement('div');
     c.className = 'card';
-    c.innerHTML = `<img loading="lazy" src="examples/${ex.file.replace(/\.iceberg$/, '.png')}" alt="${ex.en}"><div><span><b>${ex[lang] || ex.en}</b><span>${ex.d[lang] || ex.d.en}</span></span><button class="btn" type="button">${t('open')}</button></div>`;
+    c.innerHTML = `<img loading="lazy" src="examples/${ex.file.replace(/\.iceberg$/, '.webp')}" alt="${ex.en}"><div><span><b>${ex[lang] || ex.en}</b><span>${ex.d[lang] || ex.d.en}</span></span><button class="btn" type="button">${t('open')}</button></div>`;
     c.querySelector('button').onclick = async () => { await loadExample(ex.file); $('example').value = `ex:${ex.file}`; $('play').scrollIntoView(); };
     box.appendChild(c);
   }

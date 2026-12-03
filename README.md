@@ -1,8 +1,8 @@
 <p align="center">
   <a href="examples/llm.svg">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/llm-night.png">
-      <img src="examples/llm.png" alt="The LLM Iceberg: 44 items in six tiers, from ChatGPT, hallucinations and the strawberry question above the water, down through RAG, LoRA, RLHF, scaling laws and the reversal curse, to SolidGoldMagikarp, Golden Gate Claude and alignment faking in the abyss.">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/llm-night.webp">
+      <img src="examples/llm.webp" alt="The LLM Iceberg: 44 items in six tiers, from ChatGPT, hallucinations and the strawberry question above the water, down through RAG, LoRA, RLHF, scaling laws and the reversal curse, to SolidGoldMagikarp, Golden Gate Claude and alignment faking in the abyss.">
     </picture>
   </a>
 </p>
@@ -67,19 +67,19 @@ No API keys, no `npm install`. The renderer is one zero-dependency JavaScript fi
 
 <table>
   <tr>
-    <td><a href="examples/claude-code.svg"><img src="examples/claude-code.png" alt="The Claude Code Iceberg."></a></td>
+    <td><a href="examples/claude-code.svg"><img src="examples/claude-code.webp" alt="The Claude Code Iceberg."></a></td>
   </tr>
   <tr>
     <td><sub><b>Your tools.</b> The Claude Code Iceberg, checked against the CLI help and the docs. <a href="examples/claude-code.iceberg">source</a></sub></td>
   </tr>
   <tr>
-    <td><a href="examples/llm-explained.png"><img src="assets/llm-explained-preview.png" alt="The LLM Iceberg with --explain: the iceberg on top and every item's explanation printed underneath in two numbered columns."></a></td>
+    <td><a href="examples/llm-explained.webp"><img src="assets/llm-explained-preview.webp" alt="The LLM Iceberg with --explain: the iceberg on top and every item's explanation printed underneath in two numbered columns."></a></td>
   </tr>
   <tr>
-    <td><sub><b>Explained.</b> With <code>--explain</code>, every item gets a number and its explanation and source are printed under the iceberg, so one image carries the whole story. <a href="examples/llm-explained.png">full poster</a></sub></td>
+    <td><sub><b>Explained.</b> With <code>--explain</code>, every item gets a number and its explanation and source are printed under the iceberg, so one image carries the whole story. <a href="examples/llm-explained.webp">full poster</a></sub></td>
   </tr>
   <tr>
-    <td><a href="examples/xiyouji.svg"><img src="examples/xiyouji.png" alt="西游记冷知识冰山: deep cuts from Journey to the West, in Chinese."></a></td>
+    <td><a href="examples/xiyouji.svg"><img src="examples/xiyouji.webp" alt="西游记冷知识冰山: deep cuts from Journey to the West, in Chinese."></a></td>
   </tr>
   <tr>
     <td><sub><b>Any language, any story.</b> 西游记冷知识冰山: Journey to the West, from what everyone knows to details only careful readers of the novel notice, each with its chapter. <a href="examples/xiyouji.iceberg">source</a></sub></td>

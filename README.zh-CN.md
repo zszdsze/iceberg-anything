@@ -1,8 +1,8 @@
 <p align="center">
   <a href="examples/llm.zh.svg">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/llm-zh-night.png">
-      <img src="examples/llm.zh.png" alt="大模型冰山：6 层共 44 条。水面上是 ChatGPT、幻觉和「strawberry 有几个 r」，往下依次是 RAG、LoRA、RLHF、缩放定律、反转诅咒，深渊里是 SolidGoldMagikarp、金门大桥 Claude 和对齐伪装。">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/llm-zh-night.webp">
+      <img src="examples/llm.zh.webp" alt="大模型冰山：6 层共 44 条。水面上是 ChatGPT、幻觉和「strawberry 有几个 r」，往下依次是 RAG、LoRA、RLHF、缩放定律、反转诅咒，深渊里是 SolidGoldMagikarp、金门大桥 Claude 和对齐伪装。">
     </picture>
   </a>
 </p>
@@ -67,19 +67,19 @@ npx skills add zszdsze/iceberg-anything
 
 <table>
   <tr>
-    <td><a href="examples/xiyouji.svg"><img src="examples/xiyouji.png" alt="西游记冷知识冰山：从人人都知道的情节，到只有细读原著才会注意到的细节，每一条都注明回目。"></a></td>
+    <td><a href="examples/xiyouji.svg"><img src="examples/xiyouji.webp" alt="西游记冷知识冰山：从人人都知道的情节，到只有细读原著才会注意到的细节，每一条都注明回目。"></a></td>
   </tr>
   <tr>
     <td><sub><b>任何故事。</b>西游记冷知识冰山：从人人都知道的情节，一直到只有细读原著才会注意到的细节，每一条都注明出自第几回。<a href="examples/xiyouji.iceberg">源文件</a></sub></td>
   </tr>
   <tr>
-    <td><a href="examples/xiyouji-explained.png"><img src="assets/xiyouji-explained-preview.png" alt="加了 --explain 的西游记冰山：上面是冰山，每一条都编了号，下面分两栏印出每一条的解释和回目。"></a></td>
+    <td><a href="examples/xiyouji-explained.webp"><img src="assets/xiyouji-explained-preview.webp" alt="加了 --explain 的西游记冰山：上面是冰山，每一条都编了号，下面分两栏印出每一条的解释和回目。"></a></td>
   </tr>
   <tr>
-    <td><sub><b>自带解释。</b>加上 <code>--explain</code>，每一条都会编号，解释和出处（这里是第几回）分两栏印在冰山下面，一张图就能讲完整个故事，适合直接发到社交平台。<code>--aspect 3:4</code> 还能把冰山拉成小红书的竖图比例。<a href="examples/xiyouji-explained.png">完整海报</a></sub></td>
+    <td><sub><b>自带解释。</b>加上 <code>--explain</code>，每一条都会编号，解释和出处（这里是第几回）分两栏印在冰山下面，一张图就能讲完整个故事，适合直接发到社交平台。<code>--aspect 3:4</code> 还能把冰山拉成小红书的竖图比例。<a href="examples/xiyouji-explained.webp">完整海报</a></sub></td>
   </tr>
   <tr>
-    <td><a href="examples/claude-code.svg"><img src="examples/claude-code.png" alt="Claude Code 冰山。"></a></td>
+    <td><a href="examples/claude-code.svg"><img src="examples/claude-code.webp" alt="Claude Code 冰山。"></a></td>
   </tr>
   <tr>
     <td><sub><b>你的工具。</b>Claude Code 冰山，每一条都对照过命令行帮助和官方文档。<a href="examples/claude-code.iceberg">源文件</a></sub></td>
@@ -216,7 +216,7 @@ iceberg themes
     <td><b><a href="https://github.com/zszdsze/metro-anything">metro-anything</a></b>：万物皆可画成地铁图。学习路线、代码库、产品路线图、历史和故事都能画成地铁线路图。</td>
   </tr>
   <tr>
-    <td width="40%"><a href="https://github.com/zszdsze/periodic-anything"><img src="https://raw.githubusercontent.com/zszdsze/periodic-anything/main/examples/xiyouji.png" alt="用 periodic-anything 绘制的西游记人物元素周期表。"></a></td>
+    <td width="40%"><a href="https://github.com/zszdsze/periodic-anything"><img src="https://raw.githubusercontent.com/zszdsze/periodic-anything/main/examples/xiyouji.webp" alt="用 periodic-anything 绘制的西游记人物元素周期表。"></a></td>
     <td><b><a href="https://github.com/zszdsze/periodic-anything">periodic-anything</a></b>：万物皆可做成元素周期表。任何主题的核心概念都能排成一张经典元素周期表海报。</td>
   </tr>
 </table>
