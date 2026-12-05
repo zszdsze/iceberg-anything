@@ -214,6 +214,8 @@ Nothing is downloaded, uploaded or sent anywhere, and the generated HTML page ma
 
 ## Also by zszdsze
 
+The whole series, with a gallery of every example, is at **[zszdsze.github.io](https://zszdsze.github.io/)**.
+
 <table>
   <tr>
     <td width="40%"><a href="https://github.com/zszdsze/metro-anything"><img src="https://raw.githubusercontent.com/zszdsze/metro-anything/main/examples/ai-history.png" alt="The AI Metro, a subway map of the history of AI drawn with metro-anything."></a></td>
