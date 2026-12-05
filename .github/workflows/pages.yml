@@ -31,6 +31,8 @@ jobs:
           cp assets/social-preview.png _site/social-preview.png
           # every example as its own page, with each item's explanation as text
           for f in examples/*.iceberg; do node skills/iceberg/scripts/iceberg.mjs render "$f" -o "_site/examples/$(basename "$f" .iceberg).html"; done
+          # share tags: a card for each example page, so a pasted link shows the chart
+          node scripts/share-meta.mjs _site https://zszdsze.github.io/iceberg-anything/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
