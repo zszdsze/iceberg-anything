@@ -221,6 +221,10 @@ iceberg themes
     <td width="40%"><a href="https://github.com/zszdsze/periodic-anything"><img src="https://raw.githubusercontent.com/zszdsze/periodic-anything/main/examples/xiyouji.webp" alt="用 periodic-anything 绘制的西游记人物元素周期表。"></a></td>
     <td><b><a href="https://github.com/zszdsze/periodic-anything">periodic-anything</a></b>：万物皆可做成元素周期表。任何主题的核心概念都能排成一张经典元素周期表海报。</td>
   </tr>
+  <tr>
+    <td width="40%"><a href="https://github.com/zszdsze/tierlist-anything"><img src="https://raw.githubusercontent.com/zszdsze/tierlist-anything/main/examples/xiyouji.webp" alt="用 tierlist-anything 画的西游记妖怪从夯到拉。"></a></td>
+    <td><b><a href="https://github.com/zszdsze/tierlist-anything">tierlist-anything</a></b>：万物皆可排成从夯到拉。从 S 排到 D，每一项都有理由；不服的人可以在网页上拖格子重新排名，再把链接发回去。</td>
+  </tr>
 </table>
 
 ## 参与贡献

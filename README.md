@@ -225,6 +225,10 @@ The whole series, with a gallery of every example, is at **[zszdsze.github.io](h
     <td width="40%"><a href="https://github.com/zszdsze/periodic-anything"><img src="https://raw.githubusercontent.com/zszdsze/periodic-anything/main/examples/ai-agents.png" alt="The Periodic Table of AI Agents, drawn with periodic-anything."></a></td>
     <td><b><a href="https://github.com/zszdsze/periodic-anything">periodic-anything</a></b>: turn anything into a periodic table. The building blocks of any topic as a classic periodic-table poster.</td>
   </tr>
+  <tr>
+    <td width="40%"><a href="https://github.com/zszdsze/tierlist-anything"><img src="https://raw.githubusercontent.com/zszdsze/tierlist-anything/main/examples/claude-code.webp" alt="The Claude Code Features Tier List, made with tierlist-anything."></a></td>
+    <td><b><a href="https://github.com/zszdsze/tierlist-anything">tierlist-anything</a></b>: turn anything into a tier list. Ranked from S to D with a reason for every pick, on a page where readers drag the tiles to re-rank and share their own order.</td>
+  </tr>
 </table>
 
 ## Contributing
